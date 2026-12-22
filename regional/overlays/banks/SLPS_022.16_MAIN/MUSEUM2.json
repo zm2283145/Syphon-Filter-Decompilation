@@ -14,9 +14,9 @@
    "size": 416,
    "target_sha256": "7ca32c7a53f45894d4729c7fa49a46c00fe48adbe75ff3d72548a46ec48a3953"
   },
-  "same_bank_calls_checked": 7,
-  "functions": 25,
-  "bytes": 3476,
+  "same_bank_calls_checked": 8,
+  "functions": 26,
+  "bytes": 4620,
   "bank_functions": 26,
   "bank_bytes": 4620
  },
@@ -1448,6 +1448,301 @@
       "address": "0x801170dc",
       "size": 4,
       "access_width": 4
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2LevelInit",
+    "address": "0x80147b20",
+    "size": 1144,
+    "file_offset": 3608,
+    "file_sha256": "bc0669a866c22b821e7677e5bbc9f543b45a6687859dbd4036cec998d7272741",
+    "target_sha256": "16737882fa134d8f2511f8ec3eaf93be5ac81e729ce796cf9c172c0ff2be2e8a",
+    "load_address": "0x80146d08",
+    "located": "regional_inventory",
+    "us_address": "0x80147450"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2LevelInit",
+    "guest_name": "sf_Museum2LevelInit",
+    "address": "0x80147b20",
+    "size": 1144,
+    "target_sha256": "16737882fa134d8f2511f8ec3eaf93be5ac81e729ce796cf9c172c0ff2be2e8a",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "ebab5f750da01cfc40340e6a5295578b6f9b5cfd9d697ed38341665b6c7ab68d",
+    "guest_source": "src/xport/overlays/museum2/counterparts.c",
+    "guest_body_sha256": "bf73fa0776a521ee520b67018dd012298089bdbc72adf5b7ad3445dea8570b16",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_m2init_anim_80147B34",
+      "address": "0x80148204",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2init_frames_80147BCC",
+      "address": "0x8014829c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_alarm_started",
+      "address": "0x801483fc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_m2init_data_80147C14",
+      "address": "0x801482e4",
+      "size": 8,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2init_objective_8011699C",
+      "address": "0x801170dc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2init_cb_80115C80",
+      "address": "0x80116484",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2init_cb_801169BC",
+      "address": "0x801170fc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2init_cb_80116B0C",
+      "address": "0x8011724c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2init_count_80116A5C",
+      "address": "0x8011719c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801164cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x801172d8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2init_npc_id_80116AAE",
+      "address": "0x801171f2",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_m2init_npc_text_80116330",
+      "address": "0x80116a84",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2init_npc_name_80116934",
+      "address": "0x80117074",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2init_npc2_id_80116B00",
+      "address": "0x80117240",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_m2init_npc2_text_8011633C",
+      "address": "0x80116a90",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2init_npc2_name_80116970",
+      "address": "0x801170b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2init_dmgfx_80116A20",
+      "address": "0x80117160",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "SfJpObjectiveCountMsg",
+      "address": "0x801171d4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_m2init_EGSDisplayInitTextureAnimation",
+      "address": "0x800ccd5c"
+     },
+     {
+      "name": "sf_m2init_EGSDisplayQueueInterrupt",
+      "address": "0x800c9040"
+     },
+     {
+      "name": "Museum2InitTextureAnimation0",
+      "address": "0x80146fb8"
+     },
+     {
+      "name": "Museum2InitTextureAnimation5",
+      "address": "0x80146ff4"
+     },
+     {
+      "name": "Museum2InitTextureAnimation1",
+      "address": "0x80147034"
+     },
+     {
+      "name": "Museum2InitTextureAnimation3",
+      "address": "0x80147074"
+     },
+     {
+      "name": "Museum2InitTextureAnimation2",
+      "address": "0x801470b4"
+     },
+     {
+      "name": "sf_m2init_SaveObjectivesNTimersReinit",
+      "address": "0x80092848"
+     },
+     {
+      "name": "sf_m2init_LevelObjectiveAdd",
+      "address": "0x80018464"
+     },
+     {
+      "name": "Museum2StartGenerator",
+      "address": "0x80147344"
+     },
+     {
+      "name": "sf_m2init_DamageSetDestroyedCallback",
+      "address": "0x80068d48"
+     },
+     {
+      "name": "sf_m2init_SetCallback8001746C",
+      "address": "0x800179ec"
+     },
+     {
+      "name": "sf_m2init_LevelSetEOLCallback",
+      "address": "0x800179dc"
+     },
+     {
+      "name": "sf_m2init_ObjectSetSpecialObjectCallback",
+      "address": "0x8002d864"
+     },
+     {
+      "name": "sf_m2init_ObjectSetMovieDoneCallback",
+      "address": "0x8002a980"
+     },
+     {
+      "name": "sf_m2init_SetLockedStringCallback",
+      "address": "0x8008c3c4"
+     },
+     {
+      "name": "sf_m2init_SetUseStringCallback",
+      "address": "0x8008c3d4"
+     },
+     {
+      "name": "sf_m2init_PickupSetKeyCallback",
+      "address": "0x8008db64"
+     },
+     {
+      "name": "sf_m2init_NPCCombatModeCallback",
+      "address": "0x80067594"
+     },
+     {
+      "name": "sf_m2init_WeaponSetTaserHitNpcCallback",
+      "address": "0x800470b8"
+     },
+     {
+      "name": "sf_m2init_ObjectMatchToRefID",
+      "address": "0x8002abc0"
+     },
+     {
+      "name": "sf_m2init_NPCInitHostageTaker",
+      "address": "0x80056fe8"
+     },
+     {
+      "name": "sf_m2init_CASRequestAction",
+      "address": "0x800294c8"
+     },
+     {
+      "name": "sf_m2init_func_80045F84",
+      "address": "0x800465d8"
+     },
+     {
+      "name": "Museum2GuardKilled",
+      "address": "0x80147140"
+     },
+     {
+      "name": "Museum2StopChannel",
+      "address": "0x80147370"
+     },
+     {
+      "name": "Museum2ObjectiveCheck",
+      "address": "0x80147394"
+     },
+     {
+      "name": "Museum2ObjectMovie",
+      "address": "0x8014747c"
+     },
+     {
+      "name": "Museum2CameraCut",
+      "address": "0x80147538"
+     },
+     {
+      "name": "Museum2LockedMessage",
+      "address": "0x801475ec"
+     },
+     {
+      "name": "Museum2UseString",
+      "address": "0x801475fc"
+     },
+     {
+      "name": "Museum2UpdateObjective",
+      "address": "0x801476b8"
+     },
+     {
+      "name": "Museum2ObjectiveOpenForId",
+      "address": "0x80147ad4"
+     },
+     {
+      "name": "Museum2TriggerOnId",
+      "address": "0x80147400"
+     },
+     {
+      "name": "Museum2GuardEvent",
+      "address": "0x801478e0"
+     },
+     {
+      "name": "Museum2GuardHit",
+      "address": "0x80147a24"
      }
     ]
    }

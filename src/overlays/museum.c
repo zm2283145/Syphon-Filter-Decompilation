@@ -307,7 +307,7 @@ void MuseumLevelInit(sint32 mode)
     extern sint16 sf_museum_npc_id_80116AAE;
     extern sint16 sf_museum_npc2_id_80116B00;
     extern struct SfMuModel *sf_museum_models_80116B98;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern char *SfJpObjectiveCountMsg;
 #else
     extern uint8 sf_museum_text_80130130[];
@@ -360,7 +360,7 @@ void MuseumLevelInit(sint32 mode)
 
     sf_museum_switch_80147D30 = -1;
     sf_museum_alarm_80147D34 = 0;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     sf_museum_data_80147C30.texts_04[1] = SfJpObjectiveCountMsg;
 #else
     sf_museum_data_80147C30.texts_04[1] = sf_museum_text_80130130;

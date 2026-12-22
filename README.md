@@ -47,7 +47,7 @@ retail-publication prerequisites or additional unique reconstruction credit.
 | --- | --- | ---: | ---: |
 | US supplied base | `SCUS_942.40_MAIN` | 2,356 / 2,356 | 817,724 / 817,724 (100%, including assembly and SDK) |
 | US v1.1 (verified identical input) | `SCUS_942.40_REV1_MAIN` | 2,356 / 2,356 | 817,724 / 817,724 (100%, shared US inventory) |
-| Japan | `SLPS_022.16_MAIN` | 2,281 / 2,408 | 786,556 / 818,168 (96.14%, 64 / 34,000 hand-written assembly, 473 / 94,180 SDK) |
+| Japan | `SLPS_022.16_MAIN` | 2,356 / 2,356 | 818,036 / 818,036 (100%, 64 / 34,000 hand-written assembly, 551 / 125,732 SDK; 132 bytes of data inside `.text` left out) |
 | PAL English | `SCES_019.10_MAIN` | 2,358 / 2,358 | 819,184 / 819,184 (100%, 64 / 34,000 hand-written assembly, 553 / 125,796 SDK; 132 bytes of data inside `.text` left out) |
 | PAL French | `SCES_019.11_MAIN` | 2,356 / 2,356 | 817,468 / 817,468 (100%, 64 / 34,000 hand-written assembly, 551 / 125,732 SDK; 132 bytes of data inside `.text` left out) |
 | PAL German | `SCES_019.12_MAIN` | 2,356 / 2,356 | 817,440 / 817,440 (100%, 64 / 34,000 hand-written assembly, 551 / 125,732 SDK; 132 bytes of data inside `.text` left out) |
@@ -61,11 +61,11 @@ work. See [regional builds and scope](docs/REGIONAL_VERSIONS.md).
 Overlay code is counted apart from the main core, against each release's own list
 of overlay routines. All five PAL releases match every overlay routine: 523 game
 routines (191,428 to 191,540 bytes) and 17 PsyQ modules (12,288 bytes) each. Japan
-matches 458 of 523 game routines (150,036 of 192,044 bytes). These are
-code bytes. The PAL releases also match their data from source: 100,684 to 101,624
-bytes in the main executable and 55,504 to 57,236 bytes in the overlays. Matched data
+matches all 524 of its game routines (192,092 bytes). The PsyQ library code in its
+MOVIE overlay is not matched, and that total leaves it out. These are code bytes.
+The PAL releases also match their data from source: 100,684 to 101,624 bytes in the main executable and 55,504 to 57,236 bytes in the overlays. Matched data
 is not linked data. See the [PAL handoff](docs/PAL_HANDOFF_2026-12-22.md) and the
-[Japan handoff](docs/JAPAN_HANDOFF_2026-12-21.md).
+[Japan handoff](docs/JAPAN_HANDOFF_2026-12-22.md).
 
 Five already-published square-root and trigonometric value callers now have
 30 complete regional C proofs: 1,440 per-version verification bytes, not new

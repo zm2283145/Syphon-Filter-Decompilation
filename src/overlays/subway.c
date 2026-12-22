@@ -1036,7 +1036,7 @@ void iSubwayInit(void)
     extern sint32 sf_swinit_zoom_80149B04;
     extern struct SfSwVec sf_swinit_cratePos_801498FC;
     extern struct SfSwObjData sf_swinit_objdata_80149830;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern char *SfRescueMsg;
 #else
     extern uint8 sf_swinit_msg_80127D70[];
@@ -1145,7 +1145,7 @@ void iSubwayInit(void)
         }
         sf_swinit_SysExeTickQueueTimer(sf_swinit_GameCamCheckScriptCamDoneCallback, 0x14, (sint32)sf_swinit_LevelAddingObjectiveInstruction);
     }
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     sf_swinit_objdata_80149830.texts[4] = SfRescueMsg;
 #else
     sf_swinit_objdata_80149830.texts[4] = sf_swinit_msg_80127D70;

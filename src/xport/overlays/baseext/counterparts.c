@@ -836,7 +836,7 @@ void sf_BaseextAlarmSwitch(void *object)
 /* BASEEXT 0x80148FFC; authored name; prototype counterpart of the missile-armed check. */
 void sf_BaseextMissileArmed(sint16 id)
 {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern void StringInteractObjectsRemaining(char *out, char *many, char *one, sint32 left);
     extern char BaseextMissileText[];
     extern char *BaseextMissileFormats[2]; /* plural and singular */
@@ -857,7 +857,7 @@ void sf_BaseextMissileArmed(sint16 id)
     if (id != 666 && sf_baseext_models_80116B98[sfBeInfo[id].model_00].type_00 == 100) {
         armed = ++sf_baseext_armed_8014BAB8;
         if (armed < sf_baseext_missiles_8014BAB4) {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
             StringInteractObjectsRemaining(BaseextMissileText, BaseextMissileFormats[0], BaseextMissileFormats[1], sf_baseext_missiles_8014BAB4 - armed);
 #else
             sf_baseext_sub_8008B9B4(sf_baseext_text_8014AED4, sf_baseext_missiles_8014BAB4 - armed);
@@ -937,7 +937,7 @@ sint32 sf_BaseextUseText(sint16 id)
 /* BASEEXT 0x80147B7C; authored name; prototype counterpart of the level-specific use callback (charge placement count, XA cues, objective completion). */
 void sf_BaseextUseLevSpecObj(sint16 id)
 {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern void StringInteractObjectsRemaining(char *out, char *many, char *one, sint32 left);
     extern char BaseextChargeText[];
     extern char *BaseextChargeFormats[2]; /* plural and singular */
@@ -971,7 +971,7 @@ void sf_BaseextUseLevSpecObj(sint16 id)
         return;
     }
     if (++sf_baseext_set_8014BAC0 < sf_baseext_charges_8014BABC) {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
         StringInteractObjectsRemaining(BaseextChargeText, BaseextChargeFormats[0], BaseextChargeFormats[1], sf_baseext_charges_8014BABC - sf_baseext_set_8014BAC0);
 #else
         sf_baseext_sub_8008B9B4(sf_baseext_counter_8014AEC0, sf_baseext_charges_8014BABC - sf_baseext_set_8014BAC0);

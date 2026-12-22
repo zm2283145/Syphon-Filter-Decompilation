@@ -14,9 +14,9 @@
    "size": 416,
    "target_sha256": "7ca32c7a53f45894d4729c7fa49a46c00fe48adbe75ff3d72548a46ec48a3953"
   },
-  "same_bank_calls_checked": 3,
-  "functions": 18,
-  "bytes": 5012,
+  "same_bank_calls_checked": 4,
+  "functions": 20,
+  "bytes": 5628,
   "bank_functions": 20,
   "bank_bytes": 5628
  },
@@ -307,6 +307,71 @@
     "build": "ntsc-j",
     "version": "SLPS_022.16_MAIN",
     "bank": "WHOUSE",
+    "name": "WhouseShowObjectiveCount",
+    "address": "0x80147800",
+    "size": 84,
+    "file_offset": 2808,
+    "file_sha256": "e1ee4fb404e449f293a53c441a41c4d48ab57088034249a06b0462350684b5a1",
+    "target_sha256": "7367a72d81f8e0a0369c844e85d1a53cbf32db75bb9bf0a1a4b87ba7eefaf78a",
+    "load_address": "0x80146d08",
+    "located": "regional_inventory",
+    "us_address": "0x80147128"
+   },
+   "bank": "WHOUSE",
+   "header": "include/sf/overlay_whouse.h",
+   "header_sha256": "574cf1873e21b6e32c09682e8c88de825764401cf3cff65822fe1cf7080dbf02",
+   "function": {
+    "name": "WhouseShowObjectiveCount",
+    "guest_name": "sf_WhouseShowObjectiveCount",
+    "address": "0x80147800",
+    "size": 84,
+    "target_sha256": "7367a72d81f8e0a0369c844e85d1a53cbf32db75bb9bf0a1a4b87ba7eefaf78a",
+    "native_source": "src/overlays/whouse.c",
+    "native_body_sha256": "0198e719aff2112eca8c5d10415ad0f8d558eac58d0e486c08f927310ac205ac",
+    "guest_source": "src/xport/overlays/whouse/leaves.c",
+    "guest_body_sha256": "d1ac5fa61121fd22196e205bab3cc8fdec7fae8d62047ac84725ae57c9c8aed3",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_whouse_data_80148578",
+      "address": "0x80148c6c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_whouse_half_80148610",
+      "address": "0x80148d44",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_whouse_half_8014860C",
+      "address": "0x80148d40",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "WhouseCountTexts",
+      "address": "0x80148bf4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "StringObjectiveObjectsRemaining2",
+      "address": "0x8008c05c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "WHOUSE",
     "name": "WhouseAlarmOnId",
     "address": "0x80147854",
     "size": 164,
@@ -483,6 +548,155 @@
      {
       "name": "LevelReportMissionFailed",
       "address": "0x80018138"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "WHOUSE",
+    "name": "WhouseCrateDestroyed",
+    "address": "0x80147a0c",
+    "size": 532,
+    "file_offset": 3332,
+    "file_sha256": "e1ee4fb404e449f293a53c441a41c4d48ab57088034249a06b0462350684b5a1",
+    "target_sha256": "a5960eba68fec42287dc38d5a1978d5097f2cee1336c00a217650815b75e5a13",
+    "load_address": "0x80146d08",
+    "located": "regional_inventory",
+    "us_address": "0x80147334"
+   },
+   "bank": "WHOUSE",
+   "header": "include/sf/overlay_whouse.h",
+   "header_sha256": "574cf1873e21b6e32c09682e8c88de825764401cf3cff65822fe1cf7080dbf02",
+   "function": {
+    "name": "WhouseCrateDestroyed",
+    "guest_name": "sf_WhouseCrateDestroyed",
+    "address": "0x80147a0c",
+    "size": 532,
+    "target_sha256": "a5960eba68fec42287dc38d5a1978d5097f2cee1336c00a217650815b75e5a13",
+    "native_source": "src/overlays/whouse.c",
+    "native_body_sha256": "509f6e1148d7c36d630eeaac6009c8fe4915d1040665a3e1b89a4d0df9163c6e",
+    "guest_source": "src/xport/overlays/whouse/leaves.c",
+    "guest_body_sha256": "60d460a8d6ac95721855fd0c159d25828b8b8a85ef92d045b1b9dd8a2bf6d1a5",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x801164cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x801172d8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_whouse_half_80148610",
+      "address": "0x80148d44",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_whouse_half_8014860C",
+      "address": "0x80148d40",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_whouse_half_80130C88",
+      "address": "0x80131360",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_whouse_word_80116AB0",
+      "address": "0x801171f4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_whouse_byte_80116944",
+      "address": "0x80117084",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_whouse_byte_80116B24",
+      "address": "0x80117264",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gObjPlayer",
+      "address": "0x801172dc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_whouse_word_801162E0",
+      "address": "0x80116a38",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "WhouseCrateFormats",
+      "address": "0x80148c00",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "WhouseCrateText",
+      "address": "0x80148cac",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "WhouseShowObjectiveCount",
+      "address": "0x80147800"
+     },
+     {
+      "name": "sub_8006C9D4",
+      "address": "0x8006d030"
+     },
+     {
+      "name": "GameSysSetLetterBoxMode",
+      "address": "0x80017510"
+     },
+     {
+      "name": "sub_800354E8",
+      "address": "0x80035a70"
+     },
+     {
+      "name": "CASRequestAction",
+      "address": "0x800294c8"
+     },
+     {
+      "name": "sub_80017530",
+      "address": "0x80017ab0"
+     },
+     {
+      "name": "sf_whouse_strlen",
+      "address": "0x800ed0b4"
+     },
+     {
+      "name": "sub_80092808",
+      "address": "0x80092d48"
+     },
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x800181ac"
+     },
+     {
+      "name": "StringInteractObjectsRemaining",
+      "address": "0x8008bf58"
      }
     ]
    }

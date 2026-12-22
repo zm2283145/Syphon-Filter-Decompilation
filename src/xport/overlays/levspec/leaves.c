@@ -36,7 +36,7 @@ sint32 sf_LevspecStatusMessage(sint16 id)
 /* Authored name; prototype static helper has no MAP symbol. */
 void sf_LevspecObjectiveCount1(void)
 {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern char *LevspecCountTexts1[3]; /* title, plural and singular formats */
 
     StringObjectiveObjectsRemaining2(sf_levspec_text_80147630, (sint32)LevspecCountTexts1[0], (sint32)LevspecCountTexts1[1], (void *)LevspecCountTexts1[2], sf_levspec_word_801476B4, sf_levspec_word_801476B0);
@@ -49,7 +49,7 @@ void sf_LevspecObjectiveCount1(void)
 /* Authored name; prototype static helper has no MAP symbol. */
 void sf_LevspecObjectiveCount2(void)
 {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern char *LevspecCountTexts2[3]; /* title, plural and singular formats */
 
     StringObjectiveObjectsRemaining2(sf_levspec_text_80147670, (sint32)LevspecCountTexts2[0], (sint32)LevspecCountTexts2[1], (void *)LevspecCountTexts2[2], sf_levspec_word_801476BC, sf_levspec_word_801476B8);
@@ -114,7 +114,7 @@ void sf_LevspecCameraCut(sint16 index)
 /* Authored name; prototype static helper has no MAP symbol. */
 void sf_LevspecObjectHit(sint16 index)
 {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern void StringInteractObjectsRemaining(char *out, char *many, char *one, sint32 left);
     extern char LevspecHitText[];
     extern char *LevspecHitFormats[2]; /* plural and singular */
@@ -125,7 +125,7 @@ void sf_LevspecObjectHit(sint16 index)
     sf_levspec_word_801476BC++;
     sub_8006BC98(0, 0x17, (sint32)(uintptr_t)o, 0);
     if (sf_levspec_word_801476BC < sf_levspec_word_801476B8) {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
         StringInteractObjectsRemaining(LevspecHitText, LevspecHitFormats[0], LevspecHitFormats[1], sf_levspec_word_801476B8 - sf_levspec_word_801476BC);
 #else
         sub_8008B9B4(sf_levspec_word_801475F8, sf_levspec_word_801476B8 - sf_levspec_word_801476BC);
@@ -142,7 +142,7 @@ void sf_LevspecObjectHit(sint16 index)
 /* Authored name; no prototype MAP counterpart. */
 void sf_LevspecObjectKilled(sint16 index, sint16 killer)
 {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern void StringInteractObjectsRemaining(char *out, char *many, char *one, sint32 left);
     extern char LevspecKilledText[];
     extern char *LevspecKilledFormats[2]; /* plural and singular */
@@ -155,7 +155,7 @@ void sf_LevspecObjectKilled(sint16 index, sint16 killer)
     if (cls == 0x65) {
         sf_levspec_word_801476B4++;
         if (sf_levspec_word_801476B4 < sf_levspec_word_801476B0) {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
             StringInteractObjectsRemaining(LevspecKilledText, LevspecKilledFormats[0], LevspecKilledFormats[1], sf_levspec_word_801476B0 - sf_levspec_word_801476B4);
 #else
             sub_8008B9B4(sf_levspec_word_801475F4, sf_levspec_word_801476B0 - sf_levspec_word_801476B4);

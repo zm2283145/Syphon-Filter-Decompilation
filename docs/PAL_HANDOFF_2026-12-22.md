@@ -94,7 +94,7 @@ that list, so unmatched routines count in the total.
 | French | 523 / 191,532 of 523 / 191,532 | 17 / 12,288 | 540 / 203,820 (100%) |
 | German | 523 / 191,540 of 523 / 191,540 | 17 / 12,288 | 540 / 203,828 (100%) |
 | Spanish | 523 / 191,532 of 523 / 191,532 | 17 / 12,288 | 540 / 203,820 (100%) |
-| Japan | 458 / 150,036 of 523 / 192,044 | not listed yet | 458 / 150,036 of 523 / 192,044 |
+| Japan | 524 / 192,092 of 524 / 192,092 | not matched, not in the total | game code only |
 
 This is code only. Data is below; linking comes later.
 

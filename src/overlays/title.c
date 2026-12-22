@@ -136,13 +136,17 @@ void TitleUpdateCardMenuSprites(void)
         do {
             *dst++ = *src++;
         } while (++i < 9);
+#if defined(SF_VERSION_NTSC_J)
+        JoystickSetFlightControls(0);
+#else
         JoystickSetFlightControls(1);
+#endif
     }
 }
 
 /* PAL only, Italian 0x80148B90; authored name. The US title has no such routine.
  * Card failure callback: creates the card file. */
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
 void TitleCreateMissingCardFile(void)
 {
     extern void TitleCreateCardFileConfirm(sint32 yes);
@@ -271,13 +275,19 @@ void TitlePlayIntro(void)
     extern struct SfTiMovie sf_title_intro_movie_8014A6CC;
     extern uint8 SfByte_801168D0;
     extern uint8 SfByte_801168D1;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern uint8 SfTitleVibrationWasOn; /* authored name: set when the demo starts */
+#endif
+#if defined(SF_VERSION_NTSC_J)
+    extern sint32 sf_title_busy_8014A840;
 #endif
     struct SfTiSprite *sprite;
     sint32 i;
     sint32 *selection;
 
+#if defined(SF_VERSION_NTSC_J)
+    sf_title_busy_8014A840 = 1;
+#endif
     sf_title_InterfaceSetMode(0);
     sf_title_InterfaceForceOff();
     InterfaceAnimate();
@@ -298,7 +308,7 @@ void TitlePlayIntro(void)
     EGSDisplayTextOverMovies(1);
     SfByte_801168D0 = 0;
     SfByte_801168D1 = 0;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     if (SfTitleVibrationWasOn)
 #endif
         EGSDeviceControllerVibrate(3, 0, 0);
@@ -312,7 +322,7 @@ void TitleSelectCardAction(void)
     extern void TitleCardShutdown(void);
     extern sint32 sf_title_func_80148070(sint32 result);
     extern void TitleQueueCardOp(sint32 op);
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern void TitleCreateMissingCardFile(void);
 #endif
     sint32 state;
@@ -338,10 +348,13 @@ void TitleSelectCardAction(void)
 
 confirm:
     sf_title_func_80148070(1);
+#if defined(SF_VERSION_NTSC_J)
+    sf_title_card_state_8014A818 = state;
+#endif
     return;
 format:
     sf_title_func_80148070(4);
-#if SF_PAL_VIDEO /* PAL goes on to read the card again */
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J) /* PAL goes on to read the card again */
     mCardFailedCallback = (uint32)TitleCreateMissingCardFile;
 #else
     return;
@@ -560,7 +573,7 @@ void TitleStartAttractMovie(void)
     extern void SysPlayMovie(struct SfMoMovie *movie);
     extern void TitleAdvanceAttractMovie(void);
 
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     UnpauseTerrainStream();
     SysPlayMovie(&sf_title_movies_8014A4F8[sf_title_cur_item_8014A8F0]);
     sf_title_movie_interrupt_8014A80C = sf_title_gSystemTick + 40;
@@ -644,7 +657,7 @@ void TitleModePush(uint32 mode)
     if (!(mode < 7)) {
         EGSDebugAssert(1, 0, sf_title_text_80146D04, SF_TITLE_LINE_MODE_RANGE);
     }
-#if !SF_PAL_VIDEO
+#if !SF_PAL_VIDEO && !defined(SF_VERSION_NTSC_J)
     if (mTitleMode != 3)
 #endif
     {
@@ -997,7 +1010,7 @@ void TitleOpenSaveScreen(void)
     sf_title_InterfaceSetMode(7);
     sf_title_TitleQueueCardOp(0);
     sf_title_cur_item_8014A8F0 = 1;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     mCardFailedCallback = (uint32)TitleResetState;
 #endif
 }
@@ -1076,6 +1089,9 @@ void TitleMainMenuSelect(void)
         TitleEnterMode8(1);
         break;
     case 1:
+#if defined(SF_VERSION_NTSC_J)
+        sf_timain_busy_8014A840 = 0;
+#endif
         TitleQueueCardOp(7);
         TitleQueueCardOp(3);
         TitleQueueCardOp(4);
@@ -1149,6 +1165,9 @@ void TitleRunCardOp(sint32 op)
         ok = 1;
         break;
     case 7:
+#if defined(SF_VERSION_NTSC_J)
+        if (mTitleMode != 4)
+#endif
         TitleModePush(4);
         ok = 1;
         break;
@@ -1157,7 +1176,7 @@ void TitleRunCardOp(sint32 op)
         ok = sf_tirun_MemCardReadFile(0, sf_tirun_name_80146D10, sf_tirun_savebuf_8014B258, size * sf_tirun_slot_8014A808 + 0x280, size);
         break;
     }
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     if (ok && *sf_tirun_msgs_8014A4A4[op] != 0)
 #else
     if (!ok) {
@@ -1517,7 +1536,7 @@ void TitleLoadMenuSprites(void)
 /* TITLE 0x80149CF4; authored name (UnfilteredSyphon title.c TitleExecute; the prototype counterpart has no SIPHON.MAP name) (MrSapps/UnfilteredSyphon counterpart used as orientation; retail decides). Per-frame title driver: leaving the title (load, demo level cycle, new game), first-frame setup, menu build or mode handler plus pad, attract movie, MemCardSync result handling (retail adds the save verify-and-retry) and the selection slide. */
 void TitleExecute(void)
 {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern sint32 sf_texec_ControllerVibrate(sint32 a, sint32 b, sint32 c) __asm__("EGSDeviceControllerVibrate");
     extern uint8 SfTitleVibrationWasOn; /* authored name: read by TitlePlayIntro */
 #endif
@@ -1582,7 +1601,7 @@ void TitleExecute(void)
     if ((uint32)sf_texec_mode_8014A8B0 >= 8) {
         if (sf_texec_ifmode_80116984 == 0) {
             for (i = 0; i < SF_TITLE_MENU_PICTURES; i++) {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
                 if (sf_texec_sprites_8014B4F0[i].used_28 != 0)
 #else
                 if (&sf_texec_sprites_8014B4F0[i].used_28 != 0) /* always true in the US build */
@@ -1598,7 +1617,7 @@ void TitleExecute(void)
                 break;
             case 11:
                 sf_texec_reload_80116AF0 = 1;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
                 if (sf_texec_ControllerVibrate(5, 0, 0) == 7) {
                     SfTitleVibrationWasOn = 1;
                     sf_texec_EGSDeviceControllerVibrate(4, 0, 0);
@@ -1627,7 +1646,7 @@ void TitleExecute(void)
         sf_texec_TitleSetupCardScreen();
         sf_texec_TitleLoadMenuSprites();
         sf_texec_busy_8014A840 = 1;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
         sf_texec_TitleModePush(3);
         if (gSystemTick > 40) {
             sf_texec_TitleModePush(0);
@@ -1669,7 +1688,13 @@ void TitleExecute(void)
         if ((sf_texec_mode_8014A8B0 != 1 || sf_texec_msgtype_8014A838 == 4) && sf_texec_mode_8014A8B0 != 4
             && sf_texec_tail_8014A814 < sf_texec_head_8014A816) {
             sf_texec_TitleRunCardOp(sf_texec_TitleNextCardOp());
-        } else {
+        }
+#if defined(SF_VERSION_NTSC_J)
+        else if (sf_texec_state_8014A818 != 2)
+#else
+        else
+#endif
+        {
             sf_texec_TitleRunCardOp(0);
         }
         break;
@@ -1680,8 +1705,12 @@ void TitleExecute(void)
         switch ((uint32)type) {
         case 1:
             if (result == 3) {
+#if defined(SF_VERSION_NTSC_J)
+                sf_texec_TitleCardResult(3);
+#else
                 sf_texec_state_8014A818 = 7;
                 sf_texec_TitleRunCardOp(1);
+#endif
             } else if (result == 1) {
                 if (sf_texec_state_8014A818 != result) {
                     sf_texec_state_8014A818 = result;
@@ -1771,7 +1800,7 @@ sint32 TitleCardResult(sint32 result)
         sf_tcres_state_8014A818 = 7;
         break;
     case 1:
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
         sf_tcres_state_8014A818 = 7;
 #else
         sf_tcres_state_8014A818 = 1;

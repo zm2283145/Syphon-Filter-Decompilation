@@ -66,7 +66,7 @@ void sf_Museum2LevelInit(sint32 mode)
     extern uint8 sf_m2init_frames_80147BCC[];
     extern uint8 sf_museum2_alarm_started;
     extern struct SfM2Texts sf_m2init_data_80147C14;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern char *SfJpObjectiveCountMsg;
 #else
     extern uint8 sf_m2init_text_80130130[];
@@ -121,7 +121,7 @@ void sf_Museum2LevelInit(sint32 mode)
     sf_m2init_EGSDisplayQueueInterrupt((void (*)())Museum2InitTextureAnimation3, 40, 0);
     sf_m2init_EGSDisplayQueueInterrupt((void (*)())Museum2InitTextureAnimation2, 50, 0);
     sf_museum2_alarm_started = 0;
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     sf_m2init_data_80147C14.texts_04[0] = SfJpObjectiveCountMsg;
 #else
     sf_m2init_data_80147C14.texts_04[0] = sf_m2init_text_80130130;

@@ -90,7 +90,7 @@ sint32 sf_BaseextLinkedObjectFlag5(sint16 index)
 
 void sf_BaseextObjectivesRemainingA(void)
 {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern char *BaseextCountTextsA[3]; /* title, plural and singular formats */
 
     sf_StringObjectiveObjectsRemaining2(SF_BASEEXT_REMAINING_A_TEXT_GUEST, (uint32)BaseextCountTextsA[0], (uint32)BaseextCountTextsA[1], (uint32)BaseextCountTextsA[2], BaseextRemainingCounts[3], BaseextRemainingCounts[2]);
@@ -103,7 +103,7 @@ void sf_BaseextObjectivesRemainingA(void)
 
 void sf_BaseextObjectivesRemainingB(void)
 {
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
     extern char *BaseextCountTextsB[3]; /* title, plural and singular formats */
 
     sf_StringObjectiveObjectsRemaining2(SF_BASEEXT_REMAINING_B_TEXT_GUEST, (uint32)BaseextCountTextsB[0], (uint32)BaseextCountTextsB[1], (uint32)BaseextCountTextsB[2], BaseextRemainingCounts[1], BaseextRemainingCounts[0]);

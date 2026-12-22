@@ -15,8 +15,8 @@
    "target_sha256": "7ca32c7a53f45894d4729c7fa49a46c00fe48adbe75ff3d72548a46ec48a3953"
   },
   "same_bank_calls_checked": 0,
-  "functions": 13,
-  "bytes": 2620,
+  "functions": 14,
+  "bytes": 3864,
   "bank_functions": 14,
   "bank_bytes": 3864
  },
@@ -859,6 +859,267 @@
       "address": "0x80147f3c",
       "size": 4,
       "access_width": 4
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "ntsc-j",
+    "version": "SLPS_022.16_MAIN",
+    "bank": "SUBWAY2",
+    "name": "iSubway2Init",
+    "address": "0x80147a24",
+    "size": 1244,
+    "file_offset": 3356,
+    "file_sha256": "880b235fc400dd873d906721a4f3ad8bf1a12a2c20b331f5541efe0c89d182d6",
+    "target_sha256": "9ff412ea9f2a1588982634d12da2be03d6d32eb64e1cd0433a68e188d6d4737c",
+    "load_address": "0x80146d08",
+    "located": "regional_inventory",
+    "us_address": "0x8014736c"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "iSubway2Init",
+    "guest_name": "sf_iSubway2Init",
+    "address": "0x80147a24",
+    "size": 1244,
+    "target_sha256": "9ff412ea9f2a1588982634d12da2be03d6d32eb64e1cd0433a68e188d6d4737c",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "0c04c771eae2caa62a658530506d8e5917a42c34807fb58b5cee787e5cd8ca84",
+    "guest_source": "src/xport/overlays/subway2/counterparts.c",
+    "guest_body_sha256": "264e6d8e86d772fdb1d767b386a41c63f9ee32e8956a66c11b233735bbf56f1a",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_s2init_cop_801478B4",
+      "address": "0x80147f70",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_s2init_bomb_801478B8",
+      "address": "0x80147f74",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_s2init_device_801478BC",
+      "address": "0x80147f78",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_s2init_b_801478C0",
+      "address": "0x80147f7c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_s2init_b_801478C4",
+      "address": "0x80147f80",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_s2init_b_801478C8",
+      "address": "0x80147f84",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_s2init_b_801478CC",
+      "address": "0x80147f88",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_s2init_data_8014788C",
+      "address": "0x80147f48",
+      "size": 8,
+      "access_width": 4
+     },
+     {
+      "name": "sf_s2init_objectives_8011699C",
+      "address": "0x801170dc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_s2init_reload_80116AF0",
+      "address": "0x80117230",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_s2init_moviecb_80115C80",
+      "address": "0x80116484",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_s2init_bigfire_8011692C",
+      "address": "0x8011706c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_s2init_count_80116A5C",
+      "address": "0x8011719c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_s2init_info",
+      "address": "0x801164cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_s2init_models",
+      "address": "0x801172d8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_s2init_innocents_8011698C",
+      "address": "0x801170cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_s2init_dmgfx_80116A20",
+      "address": "0x80117160",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "SfRescueMsg",
+      "address": "0x80116aa0",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_s2init_InterfaceViralRadarInit",
+      "address": "0x8003d3f0"
+     },
+     {
+      "name": "sf_s2init_SaveObjectivesNTimersReinit",
+      "address": "0x80092848"
+     },
+     {
+      "name": "sf_s2init_LevelObjectiveAdd",
+      "address": "0x80018464"
+     },
+     {
+      "name": "sf_s2init_StartGenerators",
+      "address": "0x801472b0"
+     },
+     {
+      "name": "sf_s2init_DamageSetDamagedCallback",
+      "address": "0x80068d38"
+     },
+     {
+      "name": "sf_s2init_DamageSetDestroyedCallback",
+      "address": "0x80068d48"
+     },
+     {
+      "name": "sf_s2init_SetCallback8001746C",
+      "address": "0x800179ec"
+     },
+     {
+      "name": "sf_s2init_LevelSetEOLCallback",
+      "address": "0x800179dc"
+     },
+     {
+      "name": "sf_s2init_NPCSetCopDeactivateCallback",
+      "address": "0x800675a4"
+     },
+     {
+      "name": "sf_s2init_cop_80066848",
+      "address": "0x80066e9c"
+     },
+     {
+      "name": "sf_s2init_UseSetSwitchCallback",
+      "address": "0x80092238"
+     },
+     {
+      "name": "sf_s2init_UseSetLevSpecObjCallback",
+      "address": "0x80090b54"
+     },
+     {
+      "name": "sf_s2init_UseSetComputerCallback",
+      "address": "0x80091760"
+     },
+     {
+      "name": "sf_s2init_ObjectSetQuipObjectCallback",
+      "address": "0x8002d854"
+     },
+     {
+      "name": "sf_s2init_ObjectSetSpecialObjectCallback",
+      "address": "0x8002d864"
+     },
+     {
+      "name": "sf_s2init_SetLockedStringCallback",
+      "address": "0x8008c3c4"
+     },
+     {
+      "name": "sf_s2init_SetUseStringCallback",
+      "address": "0x8008c3d4"
+     },
+     {
+      "name": "sf_s2init_ObjectMatchToRefID",
+      "address": "0x8002abc0"
+     },
+     {
+      "name": "sf_s2init_cb_80146A44",
+      "address": "0x801470fc"
+     },
+     {
+      "name": "sf_s2init_cb_80146AA0",
+      "address": "0x80147158"
+     },
+     {
+      "name": "sf_s2init_cb_80146C38",
+      "address": "0x801472f0"
+     },
+     {
+      "name": "sf_s2init_cb_80146C68",
+      "address": "0x80147320"
+     },
+     {
+      "name": "sf_s2init_cb_80146D20",
+      "address": "0x801473d8"
+     },
+     {
+      "name": "sf_s2init_cb_80146D48",
+      "address": "0x80147400"
+     },
+     {
+      "name": "sf_s2init_cb_80146E9C",
+      "address": "0x80147554"
+     },
+     {
+      "name": "sf_s2init_cb_80146FD8",
+      "address": "0x80147690"
+     },
+     {
+      "name": "sf_s2init_cb_801471F8",
+      "address": "0x801478b0"
+     },
+     {
+      "name": "sf_s2init_cb_801472B0",
+      "address": "0x80147968"
+     },
+     {
+      "name": "sf_s2init_cb_801472C0",
+      "address": "0x80147978"
      }
     ]
    }

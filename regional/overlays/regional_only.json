@@ -12,11 +12,44 @@
     "SCES_019.11_MAIN",
     "SCES_019.12_MAIN",
     "SCES_019.13_MAIN",
-    "SCES_019.14_MAIN"
+    "SCES_019.14_MAIN",
+    "SLPS_022.16_MAIN"
    ],
    "native_source": "src/overlays/title.c",
    "guest_source": "src/xport/overlays/title/counterparts.c",
    "compiler": "gcc-2.7.2-cdk",
+   "compiler_extra_flags": [],
+   "assembler_flags": [],
+   "global_symbols": [],
+   "external_functions": []
+  },
+  {
+   "bank": "INIT",
+   "name": "InitLoadLevelPicture",
+   "guest_name": "sf_InitLoadLevelPicture",
+   "after": "InitUpdateModeSixLines",
+   "versions": [
+    "SLPS_022.16_MAIN"
+   ],
+   "native_source": "src/overlays/init.c",
+   "guest_source": "src/xport/overlays/init/counterparts.c",
+   "compiler": "gcc-2.7.2-psx",
+   "compiler_extra_flags": [],
+   "assembler_flags": [],
+   "global_symbols": [],
+   "external_functions": []
+  },
+  {
+   "bank": "MENU",
+   "name": "MenuRemoveObjectiveText",
+   "guest_name": "sf_MenuRemoveObjectiveText",
+   "after": null,
+   "versions": [
+    "SLPS_022.16_MAIN"
+   ],
+   "native_source": "src/overlays/menu.c",
+   "guest_source": "src/xport/overlays/menu/counterparts.c",
+   "compiler": "gcc-2.7.2-psx",
    "compiler_extra_flags": [],
    "assembler_flags": [],
    "global_symbols": [],
