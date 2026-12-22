@@ -274,9 +274,9 @@ def test_canonical_overlay_summary_preserves_core_and_labels_the_unknown_remaind
     result = reporter.summary(version, report, ledger)
     assert result['main_matched_bytes'] == (sum(f['size'] for f in ledger['functions'])
                                             + sum(r['size'] for r in library.sdk_functions(version, ledger)))
-    assert result['overlay_code_bytes'] == result['overlay_matched_bytes'] == 1576
-    assert result['overlay_matched_functions'] == 9
-    assert result['overlay_unmapped_file_bytes'] == 332736 - 1576
+    assert result['overlay_code_bytes'] == result['overlay_matched_bytes'] == 147236
+    assert result['overlay_matched_functions'] == 413
+    assert result['overlay_unmapped_file_bytes'] == 332736 - 1576  # counts the reviewed proofs only, not bank transfers
     assert result['overlay_unknown_data_and_padding'] is True
     alias = next(v for v in library.load_versions() if v.get('identity_alias_of'))
     with pytest.raises(ValueError, match='Unqualified regional overlay'):

@@ -13,6 +13,7 @@ layout and get a Japanese source.
 This directory is separate because link/pal.json fingerprints regional/joint.
 """
 import argparse
+import os
 from pathlib import Path
 import struct
 import subprocess
@@ -242,7 +243,11 @@ def link_japan(sdk_dir):
     configure()
     version, = load_versions([VERSION])
     ledger = ledger_for(version)
-    result = joint_main(version, ledger, BUILD / VERSION, sdk_dir, with_data=True, with_storage=True)
+    # The compiler stores its input path in the ELF. Relative paths keep the
+    # fingerprint the same in every checkout.
+    os.chdir(ROOT)
+    build = (BUILD / VERSION).relative_to(ROOT)
+    result = joint_main(version, ledger, build, sdk_dir, with_data=True, with_storage=True)
     return result, BUILD / VERSION / 'joint-sdk-data-storage'
 
 

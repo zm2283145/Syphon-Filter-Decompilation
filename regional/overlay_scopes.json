@@ -37,6 +37,42 @@
      }
     ]
    }
+  ],
+  "SLPS_022.16_MAIN": [
+   {
+    "id": "CHOPPER",
+    "category_id": "overlay_chopper",
+    "name": "CHOPPER: one independently loaded native root",
+    "input": "analysis/ntsc-j/extracted/BIN/CHOPPER.OVL",
+    "load_address": "0x80146d08",
+    "file_size": 21968,
+    "file_sha256": "0ac723ba94e8b681d4a305848c7c73ed6d66fa1cdf907d5cdabf7af26fe8194f",
+    "source_path": "src/overlays/chopper.c",
+    "scope_status": "root_reviewed_supported_native_partition",
+    "code": [
+     {
+      "file_offset": 13440,
+      "size": 1120,
+      "sha256": "82f409736c7b351aa39d6a36489ee68baaa2e3df4558b958bb9bc3a5fa0ed878",
+      "kind": "independently_loaded_ChopperTargeting_complete_C_root"
+     }
+    ],
+    "data": [],
+    "unclassified": [
+     {
+      "file_offset": 0,
+      "size": 13440,
+      "sha256": "3c150ed7ba52a6358865f2ffdad5acef7ecde0489ceb2ba5a70116c63763023b",
+      "kind": "unclassified_original_file_bytes"
+     },
+     {
+      "file_offset": 14560,
+      "size": 7408,
+      "sha256": "e1e5de15208e6eb1fc76d002faf683b044887340db559bd8fae79e1cfd70b03b",
+      "kind": "unclassified_original_file_bytes"
+     }
+    ]
+   }
   ]
  },
  "pending_overlays": []

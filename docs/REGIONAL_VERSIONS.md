@@ -2145,6 +2145,33 @@ overlay data, whole bank or link credit.
 
 Totals, what is left and next steps: [PAL handoff](PAL_HANDOFF_2026-12-21.md).
 
+## Japan round 31 and overlays (2026-12-21)
+
+| Japan | Functions | Code bytes | Share |
+| --- | ---: | ---: | ---: |
+| Main core before | 2,280 / 2,408 | 780,004 / 818,168 | 95.34% |
+| `NPCLosCheck` | +1 | +6,552 | |
+| Main core after | 2,281 / 2,408 | 786,556 / 818,168 | 96.14% |
+| Overlay C before | 9 | 1,576 | |
+| Overlay C after | 413 | 147,236 | |
+
+**`NPCLosCheck`** (`round31-000.json`) builds exactly from the unchanged
+source. Its one call into CHOPPER needs a reviewed target, so Japan now has a
+CHOPPER entry in `regional/overlay_matching.json`, `overlay_scopes.json` and
+`versions.json`, as Italian does. `ChopperTargeting` (`0x8014a188`, 1,120 B)
+comes from the exact overlay proof below. The call sits at the same offset as
+in US. The routine is counted once, in the overlay total.
+
+**Overlays**. `regional/overlays/prove_banks.py --version SLPS_022.16_MAIN`
+transfers 404 US overlay routines (145,660 B) in 17 banks. The tool and its
+rules are the PAL ones, unchanged. The load addresses come from the same
+credited loader routines. Nine INIT and MOVIE routines keep their earlier
+proofs and are skipped.
+
+The overlay percentage in the report covers only transferred code. It reads
+100% because routines without a match are not in its total: 109 US overlay
+routines (44,136 B) do not transfer yet, mostly in MENU and TITLE (22 each),
+INIT (14), BASEEXT and CAVE (10 each). CHOPPER and PARK2 are complete.
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.
