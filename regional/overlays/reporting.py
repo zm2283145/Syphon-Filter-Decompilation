@@ -7,7 +7,7 @@ sys.path[:0] = [str(ROOT / 'tools'), str(Path(__file__).resolve().parent)]
 from elf32 import function_bytes, write_text_elf
 from matching_cache import tool_fingerprints
 import overlay_matching as compiler
-from verify_movie_sdk import manifest as movie_manifest
+from movie_sdk import module_sizes
 sys.path.insert(0, str(ROOT / 'regional/data'))
 import data_report
 from track import EVIDENCE, MOVIE, SECTOR, OPEN, CLOSE, PAUSE, OUT, LOS, read_json, sha, tracking
@@ -60,7 +60,7 @@ def movie_sdk(version, entries, listed):
     if (doc['version'] != version['version'] or doc['bank'] != 'MOVIE' or {f['file_sha256'] for f in game} != {doc['file_sha256']}
             or load != int(game[0]['address'], 16) - game[0]['file_offset']):
         raise ValueError('MOVIE library proof belongs to another release')
-    known = {r['name']: r['size'] for r in movie_manifest(read_json(ROOT / 'config/ps1_matching.json'))}
+    known = {'PsyQ_' + m.replace(':', '_'): size for m, size in module_sizes(version['version']).items()}
     spans = sorted((f['file_offset'], f['file_offset'] + f['size']) for f in game + doc['modules'])
     if ({r['name']: r['size'] for r in doc['modules']} != known or len(doc['modules']) != len(known)
             or any(int(r['address'], 16) != load + r['file_offset'] for r in doc['modules'])

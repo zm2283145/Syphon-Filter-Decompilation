@@ -30,9 +30,11 @@ def test_every_matched_byte_is_linked_once(version):
 def test_supplied_game_files_are_in_no_total(version):
     record = full_evidence.load(version)
     assert record['banks']['MAIN']['media'] == [1, 157800]
-    assert sum(v[1] for k, v in record['banks']['MAIN'].items() if k not in ('media', 'storage')) == sum(
+    assert sum(v[1] for k, v in record['banks']['MAIN'].items() if k not in ('media', 'storage', 'library_data')) == sum(
         full_evidence.expected(version)['MAIN'].values())
     assert 'TCACHE.OVL' in full_evidence.COVERS['left_out']
+    named = record['banks']['MOVIE'].get('library_data')
+    assert named == ([1, 16] if version == 'SLPS_022.16_MAIN' else None)
     whole = record['whole_executable']
     assert whole['supplied_game_data'] == 157800 + 186652 + 258688
     assert whole['linked'] == sum(full_evidence.expected(version)['MAIN'].values())

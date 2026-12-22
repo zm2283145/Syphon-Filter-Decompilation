@@ -18,12 +18,15 @@ ROOT = Path(__file__).resolve().parents[1]
 PATH = 'link/regional_full.json'
 COVERS = {
     'linked': 'All code of MAIN and of 17 overlays (C, hand-written assembly, PsyQ library), and their initialized data.',
-    'media': 'PCHAN.HOG, a game file inside MAIN, supplied from the US 1.0 disc because no PAL disc has it as a file. Its '
+    'media': 'PCHAN.HOG, a game file inside MAIN, supplied from the US 1.0 disc. No PAL disc has it as a file. Its '
              'SHA-256 equals that of the copy in the executable (regional/versions.json). It is in no code or data total.',
     'whole_executable': 'The complete executable file, rebuilt from the linked bytes, zeros, a generated header and three '
                         'supplied game archives. INTRFACE.HOG and SPFX.HOG come from the Japanese executable, because no '
                         'PAL disc has them as files; SPFX.HOG also equals the US 1.0 disc file except for its time '
-                        'stamp. Supplied bytes are never matched or linked bytes.',
+                        'stamp. For Japan these two are its own bytes, so its comparison proves nothing about '
+                        'INTRFACE.HOG. Supplied bytes are never matched or linked bytes.',
+    'library_data': "Japan only: 16 zero bytes that PsyQ 4.5's LIBCARD END module keeps after its code. They are linked "
+                    'from the archive and are in no code or data total.',
     'storage': 'Cleared memory that the linked code names. It has addresses and no contents, and is in no total.',
     'left_out': 'TCACHE.OVL. Nothing explains its bytes 4 to 7.',
 }
@@ -88,7 +91,7 @@ def load(version, root=ROOT):
             or whole['bytes'] != sum(whole[k] for k in ('linked', 'supplied_game_data', 'zero', 'header'))
             or whole['linked'] != sum(expected(version, root)['MAIN'].values())):
         raise ValueError('Invalid whole executable: ' + version)
-    if {b: {k: v[1] for k, v in kinds.items() if k not in ('storage', 'media')} for b, kinds in record['banks'].items()} != expected(version, root):
+    if {b: {k: v[1] for k, v in kinds.items() if k not in ('storage', 'media', 'library_data')} for b, kinds in record['banks'].items()} != expected(version, root):
         raise ValueError('The link does not hold every matched byte: ' + version)
     return record
 
@@ -122,7 +125,7 @@ def main():
     parser.add_argument('--sdk-dir', type=Path)
     parser.add_argument('--common', type=Path, help='folder with PCHAN.HOG and SPFX.HOG from the US 1.0 disc')
     args = parser.parse_args()
-    keys = [f'SCES_019.{n}_MAIN' for n in (13, 10, 11, 12, 14)]
+    keys = [f'SCES_019.{n}_MAIN' for n in (13, 10, 11, 12, 14)] + ['SLPS_022.16_MAIN']
     if args.generate or args.relink:
         document = generate(args.sdk_dir.resolve(), args.common.resolve(), keys)
         text = json.dumps(document, indent=1) + '\n'

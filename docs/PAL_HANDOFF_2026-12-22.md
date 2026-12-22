@@ -87,7 +87,7 @@ that list, so unmatched routines count in the total.
 | French | 523 / 191,532 of 523 / 191,532 | 17 / 12,288 | 540 / 203,820 (100%) |
 | German | 523 / 191,540 of 523 / 191,540 | 17 / 12,288 | 540 / 203,828 (100%) |
 | Spanish | 523 / 191,532 of 523 / 191,532 | 17 / 12,288 | 540 / 203,820 (100%) |
-| Japan | 524 / 192,092 of 524 / 192,092 | not matched, not in the total | game code only |
+| Japan | 524 / 192,092 of 524 / 192,092 | 20 / 16,160 | 544 / 208,252 (100%) |
 
 This is code only. Data and linking have their own sections.
 
@@ -113,9 +113,8 @@ This is code only. Data and linking have their own sections.
   the US proof at each release's addresses and compares them whole. The report
   shows them under their own category, as the US report does. They are never
   counted as C.
-* In Japan the tool could not pair US `LevelShowBriefing` with the 320-byte
-  INIT routine at 0x8014dcb8. That routine is probably the same one rewritten,
-  so check it by hand.
+* Japan has no `LevelShowBriefing`. The 320-byte INIT routine at 0x8014dcb8 is
+  its own `InitLoadLevelPicture`.
 * **A name to settle:** in SUBWAY, `SubwayObjectiveInstructions` and
   `iSubwayInit` call the routine at US 0x8001747C as
   `LevelSetObjectiveInstructionsCallback`. MAIN gives that name to the routine 16
@@ -131,11 +130,11 @@ overlays.
 
 | Release | MAIN data, matched / total | Overlay data, matched / total | Of MAIN: release's own source | Of overlays: release's own source |
 |---|---|---|---|---|
-| Italian | 101,360 / 101,360 | 56,600 / 56,600 | 5,060 | 21,949 |
-| English | 100,684 / 100,684 | 55,504 / 55,504 | 2,628 | 4,165 |
-| French | 101,264 / 101,264 | 56,784 / 56,784 | 4,952 | 22,045 |
-| German | 101,388 / 101,388 | 57,084 / 57,084 | 5,104 | 22,241 |
-| Spanish | 101,624 / 101,624 | 57,236 / 57,236 | 5,400 | 22,681 |
+| Italian | 101,360 / 101,360 | 56,224 / 56,224 | 5,060 | 21,573 |
+| English | 100,684 / 100,684 | 55,264 / 55,264 | 2,628 | 3,437 |
+| French | 101,264 / 101,264 | 56,280 / 56,280 | 4,952 | 21,541 |
+| German | 101,388 / 101,388 | 56,708 / 56,708 | 5,104 | 21,865 |
+| Spanish | 101,624 / 101,624 | 56,772 / 56,772 | 5,400 | 22,217 |
 
 MAIN data is `.rdata`, `.data` and `.sdata`. Overlay data is the initialized
 bytes before and after each overlay's code. The zero tail of an overlay file
@@ -170,27 +169,31 @@ number. No original file is copied into the source.
   INIT after the others.
 * Still without a match or a list: `TCACHE.OVL` (36,864 bytes: a 4-byte id, 4
   unexplained bytes and a zero tail) and the 132 bytes inside `.text`.
-* **Known error, not corrected here:** the overlay data totals are too high, in
-  both the matched and the total figure: 240 bytes in English, 504 in French, 376
-  in German, 376 in Italian and 464 in Spanish. `prove_data.py` takes the length
-  of an overlay's zero-filled data from the US file, and it can differ in a PAL
-  overlay. The linked overlay data in the table below has the same error. The code
-  totals and the rebuilt executables are not affected. The Japan round that follows
-  corrects this and makes the link evidence and reports again.
+* **Corrected on 2026-12-22:** from commit `c8be4af9` until this correction, the
+  overlay data totals were too high, in both the matched and the total figure: 240
+  bytes in English, 504 in French, 376 in German, 376 in Italian and 464 in Spanish.
+  Zero-filled variables were counted as matched data, because the tool took the
+  length of an overlay's cleared memory from the US file. The tables here show the
+  corrected totals, and all five releases still match 100% of them.
+* The start of the cleared memory now comes from the variables that each release's
+  own code names (`storage_start` in `regional/data/data_report.py`). A wrong
+  boundary fails the report check. BASEEXT, LEVSPEC and PARK have longer text
+  buffers than the US, and TITLE differs in every PAL release. MAIN was not
+  affected: the startup code clears memory from exactly where the lists end.
 
 ## Linking
 
-`link/full_link.py` links a whole PAL release in one pass: MAIN and 17
-overlays. In all five releases every matched routine and data object is in the
+`link/full_link.py` links a whole release in one pass: MAIN and 17
+overlays. It also links Japan. In all five PAL releases every matched routine and data object is in the
 link and none differs from the original.
 
 | Release | MAIN code, linked bytes | MAIN data | Overlay code | Overlay data | Whole overlay files |
 |---|---|---|---|---|---|
-| Italian | 818,492 | 101,480 | 203,828 | 56,600 | 17 of 18 |
-| English | 819,184 | 100,804 | 203,716 | 55,504 | 17 of 18 |
-| French | 817,468 | 101,384 | 203,820 | 56,784 | 17 of 18 |
-| German | 817,440 | 101,508 | 203,828 | 57,084 | 17 of 18 |
-| Spanish | 818,492 | 101,744 | 203,820 | 57,236 | 17 of 18 |
+| Italian | 818,492 | 101,480 | 203,828 | 56,224 | 17 of 18 |
+| English | 819,184 | 100,804 | 203,716 | 55,264 | 17 of 18 |
+| French | 817,468 | 101,384 | 203,820 | 56,280 | 17 of 18 |
+| German | 817,440 | 101,508 | 203,828 | 56,708 | 17 of 18 |
+| Spanish | 818,492 | 101,744 | 203,820 | 56,772 | 17 of 18 |
 
 **What these totals cover:** all code (C, hand-written assembly and PsyQ
 library) and all initialized data, including 120 bytes of variables inside
@@ -241,6 +244,8 @@ are still checked, but the published reports use the whole-release link.
 
 ## For the Japan work
 
+All of these points are done. See the [Japan handoff](JAPAN_HANDOFF_2026-12-22.md).
+
 * **Frame wait:** `SfJpWaitFrame_800D7C48` is now C in `src/main/egsdev.c`, and
   its guard includes `SF_VERSION_NTSC_J`. It matches Japan at 0x800d7c48 (104
   bytes) outside relocation fields. Flags: `-G8 --dont-force-G0`, compiler
@@ -267,9 +272,8 @@ are still checked, but the published reports use the whole-release link.
   SLPS_022.16_MAIN --why` gives a reason for the rest. Many differ in one
   word, a screen position, and may only need
   `defined(SF_VERSION_NTSC_J)` in an existing branch.
-* **MOVIE library code:** in Japan `movie_sdk.py` does not find the PsyQ 4.3
-  `LIBMCRD` module, so another library version is linked there. The other
-  releases use 4.3.
+* **MOVIE library code:** Japan links the PsyQ 4.5 memory card libraries. The
+  other releases use 4.3.
 
 ## Ledger size
 

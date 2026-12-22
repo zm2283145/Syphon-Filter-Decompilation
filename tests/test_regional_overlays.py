@@ -238,98 +238,85 @@ def test_native_reference_normalization_preserves_branch_and_non_address_constan
     assert edges(jump(0x80020004)) != edges(jump(0x80020008))
 
 
-JAPAN = (524, 192092)  # matched overlay routines and bytes
+JAPAN = dict(functions=544, code=208252, data=54820, storage=32784)  # 524 game routines and 20 PsyQ modules
 
 
-def report_fixture():
+def japan_report():
     import sys
     sys.path.insert(0, str(ROOT / 'regional/tools'))
     import regional_lib
     import report_regional
     version = next(v for v in regional_lib.load_versions() if v['build'] == 'ntsc-j')
     report = overlays.read_json(ROOT / 'regional/progress' / version['version'] / 'report.json')
-    report['units'] = [u for u in report['units'] if not u['name'].startswith('overlays/')]
-    report['categories'] = [c for c in report['categories'] if c['id'] == 'core']
-    report['measures'] = copy.deepcopy(report['categories'][0]['measures'])
-    spec = report_regional.overlays.scope(version)
-    size = sum(e['row']['size'] for e in spec['entries'])
-    waiting = spec['uncredited']
-    for category in report_regional.overlays.categories(spec):
-        included = spec['entries'] if category['id'] == 'overlays' else [
-            e for e in spec['entries'] if category['id'] == 'overlay_' + e['bank'].lower()]
-        unmatched = [f for f in waiting if category['id'] in ('overlays', 'overlay_' + f['bank'].lower())]
-        subtotal = sum(e['row']['size'] for e in included)
-        report['categories'].append(dict(category, measures=dict(
-            total_code=str(subtotal + sum(f['size'] for f in unmatched)), matched_code=str(subtotal),
-            total_functions=len(included) + len(unmatched), matched_functions=len(included))))
-    for entry in spec['entries']:
-        row = entry['row']
-        measures = dict(total_code=str(row['size']), matched_code=str(row['size']), total_functions=1, matched_functions=1)
-        report['units'].append(dict(
-            name='overlays/' + entry['bank'] + '/' + row['name'], measures=measures, sections=[dict(name='.text', size=str(row['size']))],
-            functions=[dict(name=row['name'], size=str(row['size']), fuzzy_match_percent=100)],
-            metadata=dict(source_path=entry['function']['native_source'], progress_categories=['overlays', 'overlay_' + entry['bank'].lower()])))
-    for f in waiting:
-        report['units'].append(dict(
-            name='overlays/' + f['bank'] + '/' + f['name'], measures=dict(total_code=str(f['size']), total_functions=1),
-            sections=[dict(name='.text', size=str(f['size']))], functions=[dict(name=f['name'], size=str(f['size']))],
-            metadata=dict(source_path='src/xport', progress_categories=['overlays', 'overlay_' + f['bank'].lower()])))
-    for key, amount in (('total_code', size + sum(f['size'] for f in waiting)), ('matched_code', size)):
-        report['measures'][key] = str(int(report['measures'][key]) + amount)
     return report_regional, regional_lib, version, report
 
 
 def test_canonical_overlay_summary_preserves_core_and_labels_the_unknown_remainder():
-    reporter, library, version, report = report_fixture()
+    reporter, library, version, report = japan_report()
     ledger = library.ledger_for(version)
     result = reporter.summary(version, report, ledger)
     assert result['main_matched_bytes'] == (sum(f['size'] for f in ledger['functions'])
                                             + sum(r['size'] for r in library.sdk_functions(version, ledger)))
-    assert (result['overlay_matched_bytes'], result['overlay_code_bytes']) == (JAPAN[1], 192092)
-    assert (result['overlay_matched_functions'], result['overlay_functions']) == (JAPAN[0], 524)
-    assert result['overlay_unmapped_file_bytes'] == 332736 - 192092  # every listed routine is mapped, matched or not
+    assert result['overlay_matched_bytes'] == result['overlay_code_bytes'] == JAPAN['code']
+    assert result['overlay_matched_functions'] == result['overlay_functions'] == JAPAN['functions']
+    assert result['overlay_data_matched_bytes'] == result['overlay_data_bytes'] == JAPAN['data']
+    assert result['overlay_zero_tail_bytes'] == JAPAN['storage']  # cleared memory, with INIT's 20,568 bytes for the level picture
+    assert result['overlay_unmapped_file_bytes'] == 332736 - JAPAN['code'] - JAPAN['data'] - JAPAN['storage']
     assert result['overlay_unknown_data_and_padding'] is True
     alias = next(v for v in library.load_versions() if v.get('identity_alias_of'))
     with pytest.raises(ValueError, match='Unqualified regional overlay'):
         reporter.overlays.check(alias, report)
 
 
+def overlay_units(report):
+    return [u for u in report['units'] if u['name'].startswith('overlays/')]
+
+
+def category(report, name):
+    return next(c for c in report['categories'] if c['id'] == name)
+
+
 def test_an_unmatched_overlay_routine_cannot_carry_credit(monkeypatch):
     # Every Japanese routine is matched, so one is held back here to keep the rule tested.
-    import sys
-    sys.path.insert(0, str(ROOT / 'regional/tools'))
-    import report_regional
-    real = report_regional.overlays.scope
+    reporter, _, version, report = japan_report()
+    real = reporter.overlays.scope
 
     def held_back(version):
         spec = real(version)
         last = spec['entries'][-1]
-        row = last['row']
-        waiting = dict(bank=last['bank'], name=row['name'], size=row['size'])
+        waiting = dict(bank=last['bank'], name=last['row']['name'], size=last['row']['size'])
         return dict(spec, entries=spec['entries'][:-1], uncredited=[*spec['uncredited'], waiting])
 
-    monkeypatch.setattr(report_regional.overlays, 'scope', held_back)
-    reporter, _, version, report = report_fixture()
+    monkeypatch.setattr(reporter.overlays, 'scope', held_back)
+    spec = held_back(version)
+    held = spec['uncredited'][-1]
+    unit = next(u for u in overlay_units(report) if u['name'] == f"overlays/{held['bank']}/{held['name']}")
+    del unit['measures']['matched_code'], unit['measures']['matched_functions']
+    for c in reporter.overlays.categories(spec):
+        shown = category(report, c['id'])
+        shown['name'] = c['name']
+        if c['id'] in ('overlays', 'overlay_' + held['bank'].lower()):
+            shown['measures']['matched_code'] = str(int(shown['measures']['matched_code']) - held['size'])
+            shown['measures']['matched_functions'] -= 1
     reporter.overlays.check(version, report)
-    report['units'][-1]['measures'].update(matched_code='4')
+    unit['measures'].update(matched_code='4')
     with pytest.raises(ValueError, match='carries credit'):
         reporter.overlays.check(version, report)
 
-def matched_unit(report):
-    return next(u for u in report['units'] if u['name'].startswith('overlays/') and 'matched_code' in u['measures'])
-
 
 @pytest.mark.parametrize('mutate,match', [
-    (lambda r: r['categories'][1]['measures'].update(total_code='69'), 'denominator'),
-    (lambda r: r['categories'][-1]['measures'].update(total_code='480'), 'denominator'),
-    (lambda r: matched_unit(r)['measures'].update(matched_functions=2), 'denominator'),
-    (lambda r: matched_unit(r)['functions'][0].update(fuzzy_match_percent=99), 'false overlay'),
-    (lambda r: matched_unit(r)['sections'][0].update(size='72'), 'false overlay'),
-    (lambda r: r['units'].append(copy.deepcopy(r['units'][-1])), 'scope differs'),
+    (lambda r: category(r, 'overlays')['measures'].update(total_code='69'), 'denominator'),
+    (lambda r: category(r, 'overlay_sdk')['measures'].update(total_code='480'), 'denominator'),
+    (lambda r: category(r, 'overlay_init')['measures'].update(matched_data='4'), 'denominator'),
+    (lambda r: overlay_units(r)[0]['measures'].update(matched_functions=2), 'denominator'),
+    (lambda r: overlay_units(r)[0]['functions'][0].update(fuzzy_match_percent=99), 'false overlay'),
+    (lambda r: overlay_units(r)[0]['sections'][0].update(size='72'), 'false overlay'),
+    (lambda r: overlay_units(r)[-1]['measures'].update(matched_code='4'), 'false MOVIE library'),
+    (lambda r: r['units'].append(copy.deepcopy(overlay_units(r)[-1])), 'scope differs'),
     (lambda r: r['measures'].update(matched_code='1'), 'global totals'),
 ])
 def test_canonical_report_rejects_extra_scope_or_invented_overlay_credit(mutate, match):
-    reporter, library, version, report = report_fixture()
+    reporter, library, version, report = japan_report()
     mutate(report)
     with pytest.raises(ValueError, match=match):
         reporter.summary(version, report, library.ledger_for(version))

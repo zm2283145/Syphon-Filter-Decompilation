@@ -2276,8 +2276,8 @@ bytes) carry forced-match labels, listed in `build.json`.
 | Before | 458 / 523 | 150,036 / 192,044 |
 | After | 524 / 524 | 192,092 / 192,092 (100%) |
 
-This is game C only: no overlay data, whole bank or link credit. The PsyQ library
-code inside the MOVIE bank is not in this total yet. Rows are proved by
+This is game C only: no overlay data, whole bank or link credit. The next round adds
+the PsyQ library code inside the MOVIE bank. Rows are proved by
 `prove_banks.py`, as in PAL.
 
 * **Shared branches.** Japan takes almost every PAL overlay branch. The
@@ -2301,6 +2301,26 @@ code inside the MOVIE bank is not in this total yet. Rows are proved by
 `ENTEROverlay` reads the load counter as `volatile`, because an interrupt
 callback changes it while the loop waits. Its row carries that label. US and
 PAL compile to the same bytes as before; only source fingerprints change.
+
+## Japan data and whole-release link (2026-12-22)
+
+| Japan | Matched / total | Linked |
+| --- | ---: | ---: |
+| MAIN code | 818,036 / 818,036 | 818,036 |
+| MAIN data | 100,640 / 100,640 | 100,760 |
+| Overlay code: 524 game routines, 20 PsyQ modules | 208,252 / 208,252 | 208,252 |
+| Overlay data | 54,820 / 54,820 | 54,820 |
+
+The linked MAIN data includes 120 bytes of variables inside `.text`. The link
+rebuilds the executable (SHA-256 `779c1890...`) and 17 overlay files. Details and
+limits are in the [Japan handoff](JAPAN_HANDOFF_2026-12-22.md).
+
+* **MOVIE library code:** the 17 memory card modules come from PsyQ 4.5. The three
+  video modules come from the 4.3 and 4.2 files that the other releases use.
+  `movie_sdk.py` pins the archives by SHA-256.
+* **PAL correction:** the PAL overlay data totals published since `c8be4af9` were
+  240 to 504 bytes too high per release, because cleared memory was counted as
+  data. The [PAL handoff](PAL_HANDOFF_2026-12-22.md) has the figures.
 
 ## CI: regional jobs manual-only (2026-12-13)
 

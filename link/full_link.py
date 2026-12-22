@@ -8,6 +8,7 @@ Inputs, all rebuilt locally by the matching tools before this runs:
   C and hand-written assembly  the function.o files of match_regional.py and of the overlay rebuild
   PsyQ library code            the SDK archives; relocations are taken from the archive
   data                         data_report.compile_source on the matched data lists
+  library data                 16 bytes that Japan's LIBCARD END module keeps after its code (movie_sdk.py names them)
   cleared memory               storage for the variables that the matched code names, without contents
 
 The result is compared with the original byte by byte. An input whose references cannot all be resolved to another
@@ -28,11 +29,11 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / d) for d in ('tools', 'regional/tools', 'regional/overlays', 'regional/data')]
 import data_report
+import movie_sdk
 import psyq_lib
 import regional_lib as rl
 import reporting
 import sdk_functions as sf
-import verify_movie_sdk as movie
 from elf32 import read_elf
 
 H = lambda v: v if isinstance(v, int) else int(v, 16)
@@ -416,7 +417,7 @@ def gather(version, lib_dir, common=None):
                 views[name].append((H(g['address']), g['size']))
         for o, item in data_inputs(name, version, [o for o in data['objects'] if o['bank'] == name], build / 'link' / name, True):
             items[name].append(item or table_input(name, o, linked[name, o['function']].with_name('function.o'), H(functions[o['function']]['address'])))
-    objects, used = movie.load_objects(lib_dir), {}
+    objects, used = movie_sdk.load_objects(key, lib_dir)[1], {}
     for r in spec['sdk']:
         archive, module = r['module'].split(':')
         text = next(s for s in objects[archive, module].sections.values() if s.name == '.text')
@@ -425,6 +426,10 @@ def gather(version, lib_dir, common=None):
         items['MOVIE'].append(item)
         used.setdefault((archive, module), (objects[archive, module], []))[1].append(item)
     views['MOVIE'] += library_storage(list(used.values()))
+    for r in rl.read_json(ROOT / 'regional/overlays/movie_sdk' / (key + '.json')).get('module_data', []):
+        archive, module = r['module'].split(':')
+        text = next(s for s in objects[archive, module].sections.values() if s.name == '.text')
+        items['MOVIE'].append(Input('MOVIE', r['name'], 'library_data', H(r['address']), text.data[-r['size']:]))
     return items, views, raws, loads
 
 
@@ -462,6 +467,8 @@ def resolve(version, items, views, raws, loads):
                     if len(choice) > 1:
                         shared.setdefault(label or hex(value), sorted(choice))
                     place = maps[sorted(choice)[0]].holding(value) if choice else None
+                if place is None and value == loads['INIT'] + len(raws['INIT']):  # Japan's INIT file ends with cleared memory
+                    place = next((i for i in maps['INIT'].items if i.address + i.size == value), None)
                 if place is None:  # the end of an overlay, where the heap starts
                     place = next((i for b in sorted(maps) for i in maps[b].items if b != 'MAIN'
                                   and i.kind == 'data' and i.address + i.size == value == max(
@@ -532,13 +539,16 @@ ARCHIVES = 0x80160000   # INTRFACE.HOG and then SPFX.HOG, in every release
 INTRFACE_SIZE, SPFX_SIZE = 186652, 258688
 
 
-def header(entry, size):
+AREA = {'ntsc-j': 'Japan'}  # the other releases say Europe
+
+
+def header(entry, size, area):
     """The PS-X EXE header, from the linked entry point and the size of the program."""
     out = bytearray(0x800)
     out[:8] = b'PS-X EXE'
     struct.pack_into('<4I', out, 0x10, entry, 0, 0x80010000, size)
     struct.pack_into('<I', out, 0x30, 0x801FFFF0)  # initial stack pointer
-    marker = b'Sony Computer Entertainment Inc. for Europe area'
+    marker = f'Sony Computer Entertainment Inc. for {area} area'.encode()
     out[0x4C:0x4C + len(marker)] = marker
     return bytes(out)
 
@@ -547,7 +557,7 @@ def archives(common):
     """INTRFACE.HOG and SPFX.HOG as supplied game data. No PAL disc has either as a file.
 
     Both come from the Japanese executable, which holds the same archives, so that a PAL executable is never compared
-    with its own bytes. SPFX.HOG is also compared with the file on the US 1.0 disc: only its time stamp differs."""
+    with its own bytes. For Japan itself the comparison says nothing about INTRFACE.HOG. SPFX.HOG is also compared with the file on the US 1.0 disc: only its time stamp differs."""
     from native_link import hog_directory
     japan = next(v for v in rl.load_versions() if v['build'] == 'ntsc-j')
     exe = (ROOT / japan['executable']).read_bytes()
@@ -592,7 +602,7 @@ def rebuild(version, items, sections, supplied):
             raise ValueError(f'Parts of the executable overlap at {address:#x}')
         out[at:at + len(data)], origin[at:at + len(data)] = data, bytes([kind]) * len(data)
     entry = next(i.address for i in items['MAIN'] if i.name == '__SN_ENTRY_POINT')
-    file = header(entry, size) + bytes(out)
+    file = header(entry, size, AREA.get(version['build'], 'Europe')) + bytes(out)
     if file != original or sha(file) != version['executable_sha256']:
         raise ValueError('The rebuilt executable differs: ' + version['version'])
     return file, dict(sha256=sha(file), bytes=len(file), linked=origin.count(1), supplied_game_data=origin.count(2),
@@ -665,7 +675,7 @@ def build(version, lib_dir, common, output):
 
 
 def main():
-    parser = argparse.ArgumentParser(description='Rebuild a PAL executable and its overlays from source and supplied game data.')
+    parser = argparse.ArgumentParser(description='Rebuild a regional executable and its overlays from source and supplied game data.')
     parser.add_argument('--version', required=True)
     parser.add_argument('--sdk-dir', type=Path, required=True)
     parser.add_argument('--common', type=Path, help='take the archives from the US disc files in this folder and from the '

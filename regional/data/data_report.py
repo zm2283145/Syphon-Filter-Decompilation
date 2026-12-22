@@ -138,6 +138,38 @@ def link_objects(version, build, objects, tables, overlay=False):
     return out
 
 
+def storage_start(key, bank):
+    """Where the cleared memory of a release's overlay starts, from the variables that its matched code names.
+
+    The US file says which variables are cleared memory. The first of them, or else the last initialized one, gives
+    the place in this release. The two must agree, and no variable may be on the wrong side. Needs no game file."""
+    name = bank + '.json'
+    unit = rl.read_json(ROOT / 'config/overlay_matching/SCUS_942.40_MAIN' / name)
+    layout = rl.read_json(ROOT / 'config/overlay_data.json')['banks'][bank]
+    section = next(s for s in layout['sections'] if s['name'] == '.data')
+    stop = H(section['address']) + section['size']
+    us_end = stop + sum(e['size'] for e in layout.get('excluded', []))
+    info = next(b for b in rl.read_json(ROOT / 'regional/overlays/inventory' / (key + '.json'))['banks'] if b['bank'] == bank)
+    low, end = H(info['load_address']), H(info['load_address']) + info['file_bytes']
+    named = lambda rows: {(f['name'], g['name']): H(g['address']) for f in rows for g in f.get('global_symbols', [])}
+    us = named(unit['functions'])
+    here = named(e['function'] for e in rl.read_json(ROOT / 'regional/overlays/banks' / key / name)['entries'])
+    pairs = sorted({(us[k], here[k]) for k in us.keys() & here.keys() if H(unit['load_address']) <= us[k] < us_end and low <= here[k] < end})
+    data, cleared = [p for p in pairs if p[0] < stop], [p for p in pairs if p[0] >= stop]
+    library = ROOT / 'regional/overlays/movie_sdk' / (key + '.json')
+    parts = [m['sections'] for m in rl.read_json(library)['modules']] if bank == 'MOVIE' and library.is_file() else []
+    if cleared:
+        start = cleared[0][1] - (cleared[0][0] - stop)
+        if not parts and data and data[-1][1] + stop - data[-1][0] != start:
+            raise ValueError(f'{key} {bank}: the variables give two starts of the cleared memory')
+    else:
+        start = data[-1][1] + stop - data[-1][0]
+    if (not low < start <= end or any(p[1] >= start for p in data) or any(p[1] < start for p in cleared)
+            or any(H(p['.data']) >= start for p in parts if '.data' in p) or any(H(p['.bss']) < start for p in parts if '.bss' in p)):
+        raise ValueError(f'{key} {bank}: a variable lies on the wrong side of the cleared memory')
+    return start
+
+
 def load_overlays(version):
     """The checked overlay manifest, or None when the release has no matched overlay data."""
     path = ROOT / MATCHED / 'overlays' / (version['version'] + '.json')
@@ -152,6 +184,8 @@ def load_overlays(version):
         load_address, code = H(info['load_address']), (info['code_start'], info['code_end'])
         if bank['file_sha256'] != info['file_sha256'] or H(bank['load_address']) != load_address or bank['file_bytes'] != info['file_bytes']:
             raise ValueError('Matched overlay data belongs to another file: ' + name)
+        if load_address + bank['file_bytes'] - bank['zero_tail'] != storage_start(version['version'], name):
+            raise ValueError('Cleared memory is counted as overlay data, or data as cleared memory: ' + name)
         spans = {}
         for s in bank['sections']:
             low = H(s['address']) - load_address

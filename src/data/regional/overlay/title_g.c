@@ -88,9 +88,3 @@ long SfPalG_TITLE_8014ADF8[36] = {
     0, 0, 0, 0, 0, 0,
 };
 long SfPalG_TITLE_8014B1AC = 0;
-long SfPalG_TITLE_8014B398[22] = {
-    0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0, 0, 0,
-    0, 0, 0, 0,
-};
