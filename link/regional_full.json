@@ -4,8 +4,9 @@
  "covers": {
   "linked": "All code of MAIN and of 17 overlays (C, hand-written assembly, PsyQ library), and their initialized data.",
   "media": "PCHAN.HOG, a game file inside MAIN, supplied from the US 1.0 disc because no PAL disc has it as a file. Its SHA-256 equals that of the copy in the executable (regional/versions.json). It is in no code or data total.",
+  "whole_executable": "The complete executable file, rebuilt from the linked bytes, zeros, a generated header and three supplied game archives. INTRFACE.HOG and SPFX.HOG come from the Japanese executable, because no PAL disc has them as files; SPFX.HOG also equals the US 1.0 disc file except for its time stamp. Supplied bytes are never matched or linked bytes.",
   "storage": "Cleared memory that the linked code names. It has addresses and no contents, and is in no total.",
-  "left_out": "INTRFACE.HOG and SPFX.HOG at the end of the executable, the executable header, and TCACHE.OVL."
+  "left_out": "TCACHE.OVL. Nothing explains its bytes 4 to 7."
  },
  "versions": {
   "SCES_019.10_MAIN": {
@@ -445,6 +446,14 @@
     "TITLE",
     "WHOUSE"
    ],
+   "whole_executable": {
+    "sha256": "fea24ce00b8984317bc498fb1ec805d46f3216e2cee0774744a4c2e00bd3bd6b",
+    "bytes": 1824768,
+    "linked": 919988,
+    "supplied_game_data": 603140,
+    "zero": 299592,
+    "header": 2048
+   },
    "main_zero_bytes_between_inputs": 12
   },
   "SCES_019.11_MAIN": {
@@ -880,6 +889,14 @@
     "TITLE",
     "WHOUSE"
    ],
+   "whole_executable": {
+    "sha256": "059c6cbfabe686555b4bb45c61c3116b42eadbf1ac9c94b10ae4416891c38a95",
+    "bytes": 1824768,
+    "linked": 918852,
+    "supplied_game_data": 603140,
+    "zero": 300728,
+    "header": 2048
+   },
    "main_zero_bytes_between_inputs": 12
   },
   "SCES_019.12_MAIN": {
@@ -1314,6 +1331,14 @@
     "TITLE",
     "WHOUSE"
    ],
+   "whole_executable": {
+    "sha256": "9328d77fb8deb83e0c9995fa27932f1928d460dd64c91df11e351545018c9957",
+    "bytes": 1824768,
+    "linked": 918948,
+    "supplied_game_data": 603140,
+    "zero": 300632,
+    "header": 2048
+   },
    "main_zero_bytes_between_inputs": 12
   },
   "SCES_019.13_MAIN": {
@@ -1756,6 +1781,14 @@
     "TITLE",
     "WHOUSE"
    ],
+   "whole_executable": {
+    "sha256": "1e3ff652740b9ccba12fcbdee253249b002ab9f7756424f39c6e891f040e5da9",
+    "bytes": 1824768,
+    "linked": 919972,
+    "supplied_game_data": 603140,
+    "zero": 299608,
+    "header": 2048
+   },
    "main_zero_bytes_between_inputs": 12
   },
   "SCES_019.14_MAIN": {
@@ -2190,6 +2223,14 @@
     "TITLE",
     "WHOUSE"
    ],
+   "whole_executable": {
+    "sha256": "033855451bee8b18dc00d99e0ec8586be880f00f644b687bcd01dbbc11edd45e",
+    "bytes": 1824768,
+    "linked": 920236,
+    "supplied_game_data": 603140,
+    "zero": 299344,
+    "header": 2048
+   },
    "main_zero_bytes_between_inputs": 12
   }
  }

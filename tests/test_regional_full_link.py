@@ -32,8 +32,10 @@ def test_supplied_game_files_are_in_no_total(version):
     assert record['banks']['MAIN']['media'] == [1, 157800]
     assert sum(v[1] for k, v in record['banks']['MAIN'].items() if k not in ('media', 'storage')) == sum(
         full_evidence.expected(version)['MAIN'].values())
-    for word in ('INTRFACE.HOG', 'SPFX.HOG', 'TCACHE.OVL'):
-        assert word in full_evidence.COVERS['left_out']
+    assert 'TCACHE.OVL' in full_evidence.COVERS['left_out']
+    whole = record['whole_executable']
+    assert whole['supplied_game_data'] == 157800 + 186652 + 258688
+    assert whole['linked'] == sum(full_evidence.expected(version)['MAIN'].values())
 
 
 @pytest.mark.parametrize('damage,match', [
@@ -41,6 +43,9 @@ def test_supplied_game_files_are_in_no_total(version):
     (lambda r: r.update(elf_sha256='x'), 'fingerprint'),
     (lambda r: r['banks']['MAIN']['code'].__setitem__(1, 4), 'every matched byte'),
     (lambda r: r['banks'].pop('TITLE'), 'every matched byte'),
+    (lambda r: r['whole_executable'].update(sha256='0' * 64), 'whole executable'),
+    (lambda r: r['whole_executable'].update(linked=r['whole_executable']['linked'] + 157800,
+                                            supplied_game_data=r['whole_executable']['supplied_game_data'] - 157800), 'whole executable'),
 ])
 def test_changed_evidence_is_rejected(monkeypatch, damage, match):
     read = full_evidence._read

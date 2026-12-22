@@ -194,9 +194,21 @@ library) and all initialized data, including 120 bytes of variables inside
 * PCHAN.HOG (157,800 bytes inside MAIN) is a game file, not source. It is taken
   from the US 1.0 disc, because no PAL disc has it as a file. Its SHA-256 equals
   that of the copy in every PAL executable. It is in no total.
-* INTRFACE.HOG and SPFX.HOG at the end of the executable, and the executable's
-  header, are left out. So no PAL executable is rebuilt as a complete file yet.
+* INTRFACE.HOG (186,652 bytes) and SPFX.HOG (258,688 bytes) at the end of the
+  executable are game files too. They are in no total.
 * TCACHE.OVL is left out. Nothing explains its bytes 4 to 7.
+
+**Complete executables:** the same step builds each PAL executable as a whole
+file, and all five have the original SHA-256 (1,824,768 bytes). In Italian that is
+919,972 linked bytes, 603,140 bytes of supplied game archives, 299,608 zeros and a
+2,048-byte header made from the linked entry point.
+
+* No PAL disc has INTRFACE.HOG or SPFX.HOG as a file. Both are taken from the
+  Japanese executable, which holds the same archives, so a PAL executable is
+  never compared with its own bytes. SPFX.HOG also equals the file on the US 1.0
+  disc, except for its time stamp.
+* 19 of the 104 pictures in INTRFACE.HOG were found only in the PAL and Japanese
+  executables, in no other file on the Italian or Japanese disc.
 
 How the link works:
 
@@ -271,8 +283,10 @@ present one as another.
 3. Data of MAIN and the overlays in all five releases: done, except the items
    listed under Data.
 4. Linking of all matched code and data in all five releases: done.
-5. Complete files: the 17 overlay files are complete. The executables still need
-   INTRFACE.HOG, SPFX.HOG and the header.
+5. Complete files: each executable and 17 overlay files equal the originals. The
+   executables include supplied game archives. `TCACHE.OVL` is open.
+6. Readability, not a matching claim: give the values and structures in
+   `src/data/regional` proper names and types where their meaning is known.
 
 Each clean stage is published through the full gate, in turn with the Japan
 work.

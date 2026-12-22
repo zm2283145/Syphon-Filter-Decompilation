@@ -21,8 +21,12 @@ COVERS = {
     'linked': 'All code of MAIN and of 17 overlays (C, hand-written assembly, PsyQ library), and their initialized data.',
     'media': 'PCHAN.HOG, a game file inside MAIN, supplied from the US 1.0 disc because no PAL disc has it as a file. Its '
              'SHA-256 equals that of the copy in the executable (regional/versions.json). It is in no code or data total.',
+    'whole_executable': 'The complete executable file, rebuilt from the linked bytes, zeros, a generated header and three '
+                        'supplied game archives. INTRFACE.HOG and SPFX.HOG come from the Japanese executable, because no '
+                        'PAL disc has them as files; SPFX.HOG also equals the US 1.0 disc file except for its time '
+                        'stamp. Supplied bytes are never matched or linked bytes.',
     'storage': 'Cleared memory that the linked code names. It has addresses and no contents, and is in no total.',
-    'left_out': 'INTRFACE.HOG and SPFX.HOG at the end of the executable, the executable header, and TCACHE.OVL.',
+    'left_out': 'TCACHE.OVL. Nothing explains its bytes 4 to 7.',
 }
 FOLDERS = ('regional/functions', 'regional/sdk', 'regional/text_data', 'regional/data/matched',
            'regional/data/matched/overlays', 'regional/overlays/inventory', 'regional/overlays/movie_sdk')
@@ -79,6 +83,12 @@ def load(version, root=ROOT):
         raise ValueError('Stale whole-release link: ' + version)
     if not re.fullmatch('[0-9a-f]{64}', record['elf_sha256']):
         raise ValueError('Invalid link fingerprint: ' + version)
+    whole = record['whole_executable']
+    profile = next(v for v in _read(Path(root) / 'regional/versions.json')['versions'] if v['version'] == version)
+    if (whole['sha256'] != profile['executable_sha256']
+            or whole['bytes'] != sum(whole[k] for k in ('linked', 'supplied_game_data', 'zero', 'header'))
+            or whole['linked'] != sum(expected(version, root)['MAIN'].values())):
+        raise ValueError('Invalid whole executable: ' + version)
     if {b: {k: v[1] for k, v in kinds.items() if k not in ('storage', 'media')} for b, kinds in record['banks'].items()} != expected(version, root):
         raise ValueError('The link does not hold every matched byte: ' + version)
     return record
@@ -90,6 +100,7 @@ def stats(record):
     return dict(main_linked_code=total(('code', 'assembly', 'sdk'), ['MAIN']), main_linked_data=total(('data',), ['MAIN']),
                 overlay_linked_code=total(('code', 'sdk'), overlays), overlay_linked_data=total(('data',), overlays),
                 supplied_media=total(('media',), ['MAIN']), whole_overlay_files=len(record['whole_files']),
+                whole_executable=record['whole_executable']['bytes'],
                 elf_sha256=record['elf_sha256'])
 
 
@@ -111,7 +122,7 @@ def main():
     mode.add_argument('--generate', action='store_true')
     mode.add_argument('--relink', action='store_true')
     parser.add_argument('--sdk-dir', type=Path)
-    parser.add_argument('--common', type=Path, help='folder with PCHAN.HOG from the US 1.0 disc')
+    parser.add_argument('--common', type=Path, help='folder with PCHAN.HOG and SPFX.HOG from the US 1.0 disc')
     args = parser.parse_args()
     keys = [f'SCES_019.{n}_MAIN' for n in (13, 10, 11, 12, 14)]
     if args.generate or args.relink:

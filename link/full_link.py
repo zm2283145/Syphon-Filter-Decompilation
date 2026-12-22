@@ -545,6 +545,66 @@ def uncovered(version, items):
     return out
 
 
+ARCHIVES = 0x80160000   # INTRFACE.HOG and then SPFX.HOG, in every release
+INTRFACE_SIZE, SPFX_SIZE = 186652, 258688
+
+
+def header(entry, size):
+    """The PS-X EXE header, from the linked entry point and the size of the program."""
+    out = bytearray(0x800)
+    out[:8] = b'PS-X EXE'
+    struct.pack_into('<4I', out, 0x10, entry, 0, 0x80010000, size)
+    struct.pack_into('<I', out, 0x30, 0x801FFFF0)  # initial stack pointer
+    marker = b'Sony Computer Entertainment Inc. for Europe area'
+    out[0x4C:0x4C + len(marker)] = marker
+    return bytes(out)
+
+
+def archives(common):
+    """INTRFACE.HOG and SPFX.HOG as supplied game data. No PAL disc has either as a file.
+
+    Both come from the Japanese executable, which holds the same archives, so that a PAL executable is never compared
+    with its own bytes. SPFX.HOG is also compared with the file on the US 1.0 disc: only its time stamp differs."""
+    from native_link import hog_directory
+    japan = next(v for v in rl.load_versions() if v['build'] == 'ntsc-j')
+    exe = (ROOT / japan['executable']).read_bytes()
+    if sha(exe) != japan['executable_sha256']:
+        raise ValueError('Another Japanese executable')
+    at = 0x800 + ARCHIVES - 0x80010000
+    first, second = exe[at:at + INTRFACE_SIZE], exe[at + INTRFACE_SIZE:at + INTRFACE_SIZE + SPFX_SIZE]
+    _, count, index, names, data = struct.unpack_from('<5I', first)  # hog_directory rejects its FONTC.TIM
+    if (count, index, names) != (104, 20, 20 + 4 * 104) or first[names:data].rstrip(b'\0').count(b'\0') != count - 1:
+        raise ValueError('INTRFACE.HOG is not where it was expected')
+    hog_directory(second, 115, True)
+    if second[4:] != (common / 'SPFX.HOG').read_bytes()[4:]:
+        raise ValueError('SPFX.HOG differs from the US disc')
+    return {'INTRFACE.HOG': first, 'SPFX.HOG': second}
+
+
+def rebuild(version, items, sections, common):
+    """Put the executable together from linked bytes, supplied archives and zeros. Returns (file, bytes by origin)."""
+    original = (ROOT / version['executable']).read_bytes()  # its length only, until the comparison
+    size = len(original) - 0x800
+    out, origin = bytearray(size), bytearray(size)
+    parts = [(i.address, sections[f'.MAIN.{n}']['data'], 2 if i.kind == 'media' else 1)
+             for n, i in enumerate(items['MAIN'], 1) if i.data is not None]
+    address = ARCHIVES
+    for data in archives(common).values():
+        parts.append((address, data, 2))
+        address += len(data)
+    for address, data, kind in parts:
+        at = address - 0x80010000
+        if any(origin[at:at + len(data)]) or at + len(data) > size:
+            raise ValueError(f'Parts of the executable overlap at {address:#x}')
+        out[at:at + len(data)], origin[at:at + len(data)] = data, bytes([kind]) * len(data)
+    entry = next(i.address for i in items['MAIN'] if i.name == '__SN_ENTRY_POINT')
+    file = header(entry, size) + bytes(out)
+    if file != original or sha(file) != version['executable_sha256']:
+        raise ValueError('The rebuilt executable differs: ' + version['version'])
+    return dict(sha256=sha(file), bytes=len(file), linked=origin.count(1), supplied_game_data=origin.count(2),
+                zero=origin.count(0), header=0x800)
+
+
 def whole_files(folder, items, raws, loads):
     """Overlay files made of linked bytes and zeros only that equal the original file."""
     sections = {s['name']: s for s in read_elf(folder / 'full.elf')['sections']}
@@ -583,6 +643,8 @@ def evidence(version, lib_dir):
                 banks={b: {k: list(v) for k, v in sorted(kinds.items())} for b, kinds in summary.items()},
                 numbers={k: hex(v) for k, v in sorted(numbers.items())}, shared_addresses=dict(sorted(shared.items())),
                 whole_files=whole_files(folder, items, raws, loads),
+                whole_executable=rebuild(version, items, {s['name']: s for s in read_elf(folder / 'full.elf')['sections']},
+                                         Path(os.environ['SF_COMMON'])),
                 main_zero_bytes_between_inputs=end - sum(i.size for i in main))
 
 

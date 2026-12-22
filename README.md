@@ -64,8 +64,9 @@ routines (191,428 to 191,540 bytes) and 17 PsyQ modules (12,288 bytes) each. Jap
 matches 458 of 523 game routines (150,036 of 192,044 bytes). These are
 code bytes. The PAL releases also match their data from source: 100,684 to 101,624
 bytes in the main executable and 55,504 to 57,236 bytes in the overlays. All of
-it is also linked as one image per release, without the game archives in the
-executable and without `TCACHE.OVL`. See the [PAL handoff](docs/PAL_HANDOFF_2026-12-22.md) and the
+it is also linked as one image per release. With the game archives supplied from
+other discs, that gives each executable and 17 overlay files byte for byte;
+`TCACHE.OVL` is not included. See the [PAL handoff](docs/PAL_HANDOFF_2026-12-22.md) and the
 [Japan handoff](docs/JAPAN_HANDOFF_2026-12-21.md).
 
 Five already-published square-root and trigonometric value callers now have
