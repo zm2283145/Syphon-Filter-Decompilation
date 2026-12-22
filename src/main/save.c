@@ -507,7 +507,7 @@ void SaveBuildMemoryCardBlock(void)
     typedef struct { uint8_t b[4]; } SaveSlot;
     typedef struct {
         uint32_t level : 8, weapon : 8, radar : 1, flight : 1, highest : 5;
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
         /* PAL: a vibration bit follows the stereo bit. */
         uint32_t stereo : 1, vibrate : 1, ambient : 6, systemFlag : 1;
 #else
@@ -547,7 +547,7 @@ void SaveBuildMemoryCardBlock(void)
     extern uint8_t InterfaceRadarIsOn(void);
     extern int32_t SysSoundGetMasterVolume(int32_t);
     extern uint8_t SysSoundGetStereoFlag(void);
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     extern int32_t EGSDeviceControllerVibrate(int32_t mode, int32_t a1, int32_t a2);
 #endif
     uint32_t xorSum = 0, sum = 0;
@@ -565,7 +565,7 @@ void SaveBuildMemoryCardBlock(void)
     sfSaveBits.flight = JoystickGetFlightControls() != 0;
     sfSaveBits.radar = InterfaceRadarIsOn() != 0;
     sfSaveBits.ambient = gAmbientLight;
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     sfSaveBits.vibrate = EGSDeviceControllerVibrate(5, 0, 0);
 #endif
     sfSaveView.fields.volume[0] = SysSoundGetMasterVolume(0);
@@ -595,7 +595,7 @@ void SaveBuildMemoryCardBlock(void)
 int32_t SaveMemoryCardLoaded(void)
 {
     typedef struct SfSaveSlot { uint8_t b[4]; } SfSaveSlot;
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     /* PAL: a vibration bit follows the stereo bit; ambient and the flag move up one. */
     typedef struct SfSaveBits { uint32_t level : 8; uint32_t weapon : 8; uint32_t radar : 1; uint32_t flight : 1; uint32_t highest : 5; uint32_t stereo : 1; uint32_t vibrate : 1; uint32_t ambient : 6; uint32_t flag30 : 1; } SfSaveBits;
     extern int32_t EGSDeviceControllerVibrate(int32_t mode, int32_t a1, int32_t a2);
@@ -670,7 +670,7 @@ int32_t SaveMemoryCardLoaded(void)
     }
     JoystickSetFlightControls(sfSaveBits[0].flight);
     gAmbientLight = (sfSaveBits[0].ambient << 16) + (sfSaveBits[0].ambient << 8) + sfSaveBits[0].ambient;
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     if (sfSaveBits[0].vibrate)
         EGSDeviceControllerVibrate(3, 0, 0);
     else
@@ -679,7 +679,7 @@ int32_t SaveMemoryCardLoaded(void)
     SysSoundSetMasterVolume(0, SF_SAVE->volume[0]);
     SysSoundSetMasterVolume(1, SF_SAVE->volume[1]);
     SysSoundSetMasterVolume(2, SF_SAVE->volume[2]);
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     /* PAL reads these through the block's own copy of the bits. */
     SysSoundSetStereoFlag(((SfSaveBits *)&SF_SAVE->bits)->stereo);
     SfByte_801168D0 = ((SfSaveBits *)&SF_SAVE->bits)->flag30;
@@ -690,7 +690,7 @@ int32_t SaveMemoryCardLoaded(void)
     SfScreenOffset.x = SF_SAVE->screen[0];
     SfScreenOffset.y = SF_SAVE->screen[1];
     SaveCopyGameStateToSOL();
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     SysChangeLevel(((SfSaveBits *)&SF_SAVE->bits)->level);
 #else
     SysChangeLevel(sfSaveBits[0].level);

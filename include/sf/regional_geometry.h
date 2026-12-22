@@ -8,7 +8,6 @@
 #define SF_LETTERBOX_HEIGHT 176
 #define SF_RADAR_CENTER_XY 0x58FF67
 #define SF_HUD_VERTICAL_OFFSET 8
-#define SF_COUNTDOWN_SPRITES 9
 #define SF_TEXT_WINDOW_Y 0x5F
 #else
 #define SF_PAL_VIDEO 0
@@ -16,8 +15,15 @@
 #define SF_LETTERBOX_HEIGHT 160
 #define SF_RADAR_CENTER_XY 0x50FF67
 #define SF_HUD_VERTICAL_OFFSET 0
-#define SF_COUNTDOWN_SPRITES 8
 #define SF_TEXT_WINDOW_Y 0x5A
+#endif
+
+/* Japan initialises the PAL nine-sprite countdown text (it also uses the
+ * PAL countdown format string in InterfaceCountdownDisplay). */
+#if defined(SF_VERSION_NTSC_J) || SF_PAL_VIDEO
+#define SF_COUNTDOWN_SPRITES 9
+#else
+#define SF_COUNTDOWN_SPRITES 8
 #endif
 
 #if defined(SF_VERSION_PAL_I)
@@ -40,6 +46,12 @@
 #define SF_RADAR_TEXT_SPRITES 21
 #define SF_RADAR_TARGET_OFFSET 6
 #define SF_RADAR_DANGER_OFFSET 14
+#elif defined(SF_VERSION_NTSC_J)
+/* InterfaceSetup initialises 18 radar text sprites in Japan. The two
+ * offsets keep the US values, as the Japanese InterfaceMetersUpdate requires. */
+#define SF_RADAR_TEXT_SPRITES 18
+#define SF_RADAR_TARGET_OFFSET 6
+#define SF_RADAR_DANGER_OFFSET 12
 #else
 #define SF_RADAR_TEXT_SPRITES 19
 #define SF_RADAR_TARGET_OFFSET 6

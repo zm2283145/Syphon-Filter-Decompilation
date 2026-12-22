@@ -505,7 +505,7 @@ void LevelMissionFailed(int16_t reason, int32_t xa, uint8_t secondary)
     extern void sfMissionPlayXA(int32_t track, int32_t entity, int32_t force) __asm__("SysPlayXA");
     extern int32_t LevelMissionCtrMsg(char *message, int32_t ticks);
     extern void LevelRestartTimerCallback(int32_t argument);
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     /* PAL: the objective text comes back as a pointer to a translated string. */
     extern void StringObjectiveMsg(char **message, int16_t reason, uint8_t secondary, int32_t complete);
     char *message = 0;
@@ -543,7 +543,7 @@ void LevelMissionFailed(int16_t reason, int32_t xa, uint8_t secondary)
             sfMissionPlayXA(xa, 0, 1);
         }
     }
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     StringObjectiveMsg(&message, (int16_t)reason, secondary, 0);
 #else
     StringObjectiveMsg(message, (int16_t)reason, secondary, 0);
@@ -633,7 +633,7 @@ void LevelObjectiveComplete(int16_t objective)
     extern uint32_t TextStatusMessage(const char *msg, int32_t ticks);
     extern int32_t LevelMissionCtrMsg(char *msg, int32_t ticks);
     extern size_t strlen(const char *msg);
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     extern void StringObjectiveMsg(char **msg, int32_t objective, uint32_t primary, uint32_t secondary);
     char *message = 0;
 #else
@@ -649,7 +649,7 @@ void LevelObjectiveComplete(int16_t objective)
                 LevelObjectiveAdd(objective, -1);
             sfObjectiveStatus->notified |= mask;
         }
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
         StringObjectiveMsg(&message, objective, 1, 1);
 #else
         StringObjectiveMsg(message, objective, 1, 1);

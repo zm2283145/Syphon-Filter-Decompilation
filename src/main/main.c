@@ -81,11 +81,17 @@ void MainLoop(void)
 #define SF_ML_ABS(v) ({ int32_t v_ = (v); if (v_ < 0) { v_ = -v_; } v_; })
     /* FORCED: shaping_local - halted holds the constant 2 shared by the halt and loop state tests only so the prologue loads it into $s2 before the overlay base, as retail does. Natural attempts: literal 2 / a #define (349/354, only the prologue order of li 2 vs the overlay base differs), the overlay base assigned after the first loop (310/354), at the top of the outer loop or after the flag clears (349/354). Best natural 349/354. */
     int32_t halted = 2;
-#if !defined(SF_VERSION_PAL_I) && !defined(SF_VERSION_PAL_E) && !defined(SF_VERSION_PAL_S)
+#if !defined(SF_VERSION_NTSC_J) && !defined(SF_VERSION_PAL_I) && !defined(SF_VERSION_PAL_E) && !defined(SF_VERSION_PAL_S)
     uint8_t *demo = SfOverlayLoadBase;
 #endif
 #if SF_PAL_VIDEO
     extern int32_t SfPalFrameSync;
+#endif
+#if defined(SF_VERSION_NTSC_J)
+    /* Minimum access view of the text camera; only the view's y and height are written here. */
+    typedef struct SfMlTextView { int16_t x, y, w, h; } SfMlTextView;
+    typedef struct SfMlTextCamera { uint8_t pad00[12]; SfMlTextView *view; } SfMlTextCamera;
+    extern SfMlTextCamera *gTextCamera;
 #endif
     SfMlPad *pad;
     uint32_t blink;
@@ -159,7 +165,7 @@ void MainLoop(void)
                     if (SfByte_80116AF0) {
                         char name[32];
 
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_S)
                         SfWord_801169C4 = SfOverlayLoadBase + 0x8000;
 #else
                         SfWord_801169C4 = demo + 0x8000;
@@ -167,6 +173,11 @@ void MainLoop(void)
                         sprintf(name, "\\COMMON\\%s.DEM;1", gLevelNames[gSysInfo]);
                         SysLoadData_(name, (void **)&SfWord_801169C4, 4096);
                     }
+#if defined(SF_VERSION_NTSC_J)
+                    /* Japan restores the text camera's full-height view first. */
+                    gTextCamera->view->y = 0;
+                    gTextCamera->view->h = 240;
+#endif
                     SysStatePop();
                     goto blink;
                 }
@@ -384,7 +395,8 @@ void SysInit(uint8_t mode)
         SysLoadTextureCacheOverlay("MOVIE.OVL", 0);
         EGSDeviceControllerInit();
         EGSDisplayInit();
-#if SF_PAL_VIDEO
+#if SF_PAL_VIDEO || defined(SF_VERSION_NTSC_J)
+        /* PAL and Japan also initialise the sound library here. */
         {
             extern void SsInit(void);
             SsInit();

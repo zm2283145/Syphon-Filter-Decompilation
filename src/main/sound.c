@@ -274,7 +274,7 @@ void SysInitMenuSoundBank(void)
     void *vb;
     void *heap;
 
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     /* Italian, French, German and Spanish: the in-game XA header name is 21 bytes and is copied whole. */
     typedef struct SfImsNameXH { char text[21]; } SfImsNameXH;
 

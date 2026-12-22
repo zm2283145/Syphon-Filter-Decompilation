@@ -270,8 +270,10 @@ def report_fixture():
 
 def test_canonical_overlay_summary_preserves_core_and_labels_the_unknown_remainder():
     reporter, library, version, report = report_fixture()
-    result = reporter.summary(version, report, library.ledger_for(version))
-    assert result['main_matched_bytes'] == sum(f['size'] for f in library.ledger_for(version)['functions'])
+    ledger = library.ledger_for(version)
+    result = reporter.summary(version, report, ledger)
+    assert result['main_matched_bytes'] == (sum(f['size'] for f in ledger['functions'])
+                                            + sum(r['size'] for r in library.sdk_functions(version, ledger)))
     assert result['overlay_code_bytes'] == result['overlay_matched_bytes'] == 1576
     assert result['overlay_matched_functions'] == 9
     assert result['overlay_unmapped_file_bytes'] == 332736 - 1576

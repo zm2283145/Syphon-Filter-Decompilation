@@ -1,8 +1,9 @@
 #ifndef SF_REGIONAL_SOURCE_LINES_H
 #define SF_REGIONAL_SOURCE_LINES_H
 
-/* Independently observed PAL system and NPC assertion lines. */
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+/* Independently observed PAL system and NPC assertion lines; the Japanese
+ * SfSysStateApply and NPCObjDispatch pass the same lines. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
 #define SF_STATE_APPLY_LINE 1459
 #define SF_STATE_APPLY_DEFAULT_LINE 1464
 #define SF_NPC_DISPATCH_LINE 5471
@@ -35,10 +36,10 @@
 #define SF_EGSDEV_CONTROLLER_READ_LINE 692
 #endif
 
-/* The Italian executable's EGSDisplayHMDCache asserts ten lines later in
- * egsdisp.c than US 1.0 (2485->2495, 2518->2528); the routine is otherwise
- * identical. The other regional releases have not been checked yet. */
-#if defined(SF_VERSION_PAL_I)
+/* The Italian and Japanese executables' EGSDisplayHMDCache asserts ten lines
+ * later in egsdisp.c than US 1.0 (2485->2495, 2518->2528); the routine is
+ * otherwise identical. The other PAL releases have not been checked yet. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I)
 #define SF_EGSDISP_HMD_CACHE_MISSING_LINE 2495
 #define SF_EGSDISP_HMD_CACHE_NO_ENTRY_LINE 2528
 #else
@@ -47,8 +48,8 @@
 #endif
 
 /* EGSDisplayPacketAreaMalloc's two asserts sit ten lines later in the
- * Italian egsdisp.c as well (2107->2117, 2108->2118). */
-#if defined(SF_VERSION_PAL_I)
+ * Italian and Japanese egsdisp.c as well (2107->2117, 2108->2118). */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I)
 #define SF_EGSDISP_PACKET_AREA_SIZE_LINE 2117
 #define SF_EGSDISP_PACKET_AREA_FULL_LINE 2118
 #else
@@ -59,18 +60,23 @@
 /* Further Italian assertion lines: SysExeTickQueueTimer (system.c 1967->1968),
  * TextAddMarker (text.c 2087->2038) and DoorLiftMoveUpdate (pickup.c
  * 2361->2354). Each routine is otherwise identical to US 1.0. */
-#if defined(SF_VERSION_PAL_I)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I)
 #define SF_SYSTEM_TICK_QUEUE_TIMER_LINE 1968
+#else
+#define SF_SYSTEM_TICK_QUEUE_TIMER_LINE 1967
+#endif
+/* Japan passes the Italian TextAddMarker and DoorLiftMoveUpdate lines. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I)
 #define SF_TEXT_ADD_MARKER_LINE 2038
 #define SF_PICKUP_DOOR_LIFT_MOVE_LINE 2354
 #else
-#define SF_SYSTEM_TICK_QUEUE_TIMER_LINE 1967
 #define SF_TEXT_ADD_MARKER_LINE 2087
 #define SF_PICKUP_DOOR_LIFT_MOVE_LINE 2361
 #endif
 
-/* EGSDeviceControllerGetStatus's invalid-port assert (egsdev.c 718->780). */
-#if defined(SF_VERSION_PAL_I)
+/* EGSDeviceControllerGetStatus's invalid-port assert (egsdev.c 718->780);
+ * Japan passes the Italian line. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I)
 #define SF_EGSDEV_CONTROLLER_GET_STATUS_LINE 780
 #else
 #define SF_EGSDEV_CONTROLLER_GET_STATUS_LINE 718
@@ -80,7 +86,8 @@
  * (351->352, 352->353, 366->367, 397->398) and SaveRestoreContinue
  * (513->514, 514->515, 547->548). Both routines are otherwise identical
  * to US 1.0. */
-#if defined(SF_VERSION_PAL_I)
+/* Japan passes the Italian lines in both routines. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I)
 #define SF_SAVE_CREATE_CONTINUE_LINE_A 352
 #define SF_SAVE_CREATE_CONTINUE_LINE_B 353
 #define SF_SAVE_CREATE_CONTINUE_LINE_C 367
@@ -99,8 +106,8 @@
 #endif
 
 /* SysInitSound's sound-hog block-count assert (sound.c 449->454). The rest of the
- * Italian routine is identical to US 1.0. */
-#if defined(SF_VERSION_PAL_I)
+ * Italian routine is identical to US 1.0. Japan passes the Italian line. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I)
 #define SF_SYS_INIT_SOUND_LINE 454
 #else
 #define SF_SYS_INIT_SOUND_LINE 449

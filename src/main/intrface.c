@@ -2340,7 +2340,7 @@ uint8_t InterfaceModeScopeAnimate(uint8_t active)
             TextSetWindowMini(gSpareTextWindow, 1);
             TextSetWindowColor(gSpareTextWindow, 0x10, 0x60, 0x10);
             /* PAL shows no scope help lines. */
-#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
+#if !(defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
             TextAddString(gSpareTextWindow, SfData_8010DE90[4], 30, 0);
             TextAddString(gSpareTextWindow, SfData_8010DE90[5], 20, 0);
             TextAddString(gSpareTextWindow, SfData_8010DE90[6], 20, 0);
@@ -2946,7 +2946,7 @@ void InterfaceCountdownDisplay(void)
     if (SfCountdownTimer > 0) {
         minutes = SfCountdownTimer / 1200;
         seconds = SfCountdownTimer % 1200;
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
         ticks = seconds % 20 / 2; /* PAL: 50 Hz ticks */
 #else
         ticks = seconds % 20 / 3;
@@ -2966,7 +2966,7 @@ void InterfaceCountdownDisplay(void)
         seconds = 0;
         ticks = 0;
     }
-#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     {
         /* PAL: the separators and terminator come from the countdown format string. */
         extern char *gCountdownFmt[];
@@ -3608,12 +3608,20 @@ uint8_t InterfaceModeMenuAnimate(uint8_t active)
     from = lvl * 30 / 12;
     tick0 = lvl * 26 / 12;
     rule0 = tick0;
+#if defined(SF_VERSION_NTSC_J)
+    mark0 = lvl; /* Japan draws half as many marks */
+#else
     mark0 = lvl * 2;
+#endif
     lvl = *level;
     to = lvl * 30 / 12;
     tick1 = lvl * 26 / 12;
     rule1 = tick1;
+#if defined(SF_VERSION_NTSC_J)
+    mark1 = lvl;
+#else
     mark1 = lvl * 2;
+#endif
     if (lvl <= 0) {
         if (active) {
             SfMnLine *l = sfMnCursor;
