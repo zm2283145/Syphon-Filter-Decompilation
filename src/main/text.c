@@ -1172,6 +1172,11 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
     extern int32_t sfTbEscape(char *text, SfTbGlyph *glyph) __asm__("TextGetButtonIconGlyph");
     extern uint8_t sfTbGlyph(uint8_t c, SfTbGlyph *glyph, uint8_t mini) __asm__("TextGetGlyphIndex");
     extern void sfTbDelete(SfTbString *s) __asm__("iTextDeleteString");
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+#define SF_TB_LINE 8 /* no 6-pixel lines for the small font */
+#else
+#define SF_TB_LINE ((w != 0 && (((SfTbWindow *)w)->flags & 0x10)) ? 6 : 8)
+#endif
     SfTbString *s;
     SfTbGlyph *ch;
     SfTbGlyph *wordStart;
@@ -1193,17 +1198,17 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
     int32_t total;
     int32_t wrapped;
     uint8_t code;
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     extern uint8_t SfTextHyphenGlyph[3]; /* the large font's '-' entry */
-    /* Japan: a backslash marks a soft hyphen; a '-' is drawn there if the line wraps at it. */
+    /* Japan and PAL: a backslash marks a soft hyphen; a '-' is drawn there if the line wraps at it. */
     int32_t soft;
 #endif
 
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    wordStart = 0;
     lines = 1;
     sum = 0;
     startX = *x;
-    wordStart = 0;
 #else
     wordStart = 0;
     sum = 0;
@@ -1272,21 +1277,21 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
     }
     ch = s->chars;
     n = 0;
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     soft = 0;
 #endif
     for (; *text != 0; text++) {
         code = *text;
         sum += code;
         switch (code) {
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
         case '\\':
             soft = 1;
             wordStart = 0;
             break;
 #endif
         case ' ':
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
             soft = 0;
 #endif
             wordStart = 0;
@@ -1300,15 +1305,15 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
             } else {
                 *x = ((SfTbGlyph *)sprites)->x + ((*x - ((SfTbGlyph *)sprites)->x) / 25 + 1) * 25;
             }
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
             soft = 0;
 #endif
             wordStart = 0;
             break;
         case '\n':
             *x = startX;
-            *y += (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) ? 6 : 8;
-#if defined(SF_VERSION_NTSC_J)
+            *y += SF_TB_LINE;
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
             soft = 0;
 #endif
             wordStart = 0;
@@ -1342,7 +1347,7 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
                 } else {
                     *x += sfTbGlyph(*text, ch, w != 0 && (((SfTbWindow *)w)->flags & 0x10));
                 }
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
                 if (*text == '-') {
                     soft = 0;
                     wordStart = 0;
@@ -1353,7 +1358,7 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
             } else {
                 if (wordStart != 0) {
                     dx = wordStart->x - startX;
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
                     if (soft) {
                         int16_t top;
                         uint8_t u;
@@ -1380,18 +1385,18 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
                         }
                     }
 #endif
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
                     for (; wordStart != ch; wordStart++) {
                         wordStart->x -= dx;
-                        wordStart->y += (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) ? 6 : 8;
+                        wordStart->y += SF_TB_LINE;
                     }
 #else
                     for (p = wordStart; p != ch; p++) {
                         p->x -= dx;
-                        p->y += (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) ? 6 : 8;
+                        p->y += SF_TB_LINE;
                     }
 #endif
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
                     if (soft) {
                         ch++;
                         soft = 0;
@@ -1402,7 +1407,7 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
                 } else {
                     *x = startX;
                 }
-                *y += (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) ? 6 : 8;
+                *y += SF_TB_LINE;
                 lines++;
                 text--;
             }
@@ -1415,9 +1420,12 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
     s->serial = sum;
     if (s->length != 0) {
         dy = s->chars[n - 1].y - s->chars[0].y;
+#if !(defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S))
         if (w != 0 && (((SfTbWindow *)w)->flags & 0x10)) {
             rows = dy / 6;
-        } else {
+        } else
+#endif
+        {
             rows = dy / 8;
         }
         if (rows < 15) {
@@ -1439,6 +1447,7 @@ uint16_t iTextAddStringCommon(void *w, char *text, int32_t ticks, void *sprites,
     }
     s->flags |= 1;
     return sfTbStringIndex | (sum << 8);
+#undef SF_TB_LINE
 }
 #endif
 
@@ -1490,9 +1499,14 @@ void iTextGetWindowOffsets(void *window, int16_t *x, int16_t *y)
 
     for (node = w->strings; node != NULL; node = node->next)
         lines += node->data->lineHeight;
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+    /* These releases always use 8-pixel lines. */
+    scale = 8;
+#else
     scale = 8;
     if (w != NULL && (w->flags & 0x10))
         scale = 6;
+#endif
     lines *= scale;
     lines -= w->yAdjust;
     if (w == (SfTwWindow *)(SfTextWindows + 120))

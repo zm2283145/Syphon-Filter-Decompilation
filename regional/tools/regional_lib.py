@@ -215,6 +215,7 @@ def digest_inputs(version_id):
         paths += [ROOT / p for p in unit_files(version['overlay_matching_inventory'], ROOT)]
         if any(not p.resolve().is_relative_to(REGIONAL.resolve()) for p in paths):
             raise ValueError('Regional overlay registry must stay inside regional/')
+    paths += sorted((REGIONAL / 'overlays/banks' / version_id).glob('*.json'))  # transferred overlay C
     return paths + sorted((REGIONAL / 'tools').glob('*.py')) + sorted(
         p for p in (REGIONAL / 'overlays').iterdir() if p.suffix in {'.py', '.json'} and p.is_file())
 

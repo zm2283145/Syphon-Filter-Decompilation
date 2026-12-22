@@ -1,0 +1,1562 @@
+{
+ "schema_version": 1,
+ "tool": "regional/overlays/prove_banks.py",
+ "version": "SCES_019.10_MAIN",
+ "bank": "MUSEUM2",
+ "evidence": {
+  "bank": "MUSEUM2",
+  "load_address": "0x801471b8",
+  "loader": {
+   "symbol": "SfStateOverlayBase_80146630",
+   "value": "0x801471b8",
+   "routine": "SfSysStateApply",
+   "address": "0x800163fc",
+   "size": 416,
+   "target_sha256": "f4265796e9fe35fd7e9678d7b1c8f0ab2eb0ceccaedbdeeeae66637f265b2570"
+  },
+  "same_bank_calls_checked": 9,
+  "functions": 25,
+  "bytes": 3476,
+  "us_functions": 26,
+  "us_bytes": 4620
+ },
+ "skipped": [],
+ "entries": [
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2InitTextureAnimation0",
+    "address": "0x80147468",
+    "size": 60,
+    "file_offset": 688,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "d437bfdaaecae1e077bd2405bdafa0b203bbb10507d30e821e9f624fdd5c2a98",
+    "load_address": "0x801471b8",
+    "us_address": "0x801468e8",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2InitTextureAnimation0",
+    "guest_name": "sf_Museum2InitTextureAnimation0",
+    "address": "0x80147468",
+    "size": 60,
+    "target_sha256": "d437bfdaaecae1e077bd2405bdafa0b203bbb10507d30e821e9f624fdd5c2a98",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "e366c88380b9ee6a3fbc60effdf436b21b69ab329ada21af36ea8a88a6de341a",
+    "guest_source": "src/xport/overlays/museum2/counterparts.c",
+    "guest_body_sha256": "0b8615d760ecf003b601e93c7a2418a5259db9129216cc6bc5689f6bce2bebc7",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "D_MUSEUM2_80147B24",
+      "address": "0x801486a4",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "D_MUSEUM2_80147B3C",
+      "address": "0x801486bc",
+      "size": 36,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "EGSDisplayInitTextureAnimation",
+      "address": "0x800ccdec"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2InitTextureAnimation5",
+    "address": "0x801474a4",
+    "size": 64,
+    "file_offset": 748,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "663190b709727f08d0400c79d5302bf36751b13b2aa6c37aa0a510c84be34ec6",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146924",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2InitTextureAnimation5",
+    "guest_name": "sf_Museum2InitTextureAnimation5",
+    "address": "0x801474a4",
+    "size": 64,
+    "target_sha256": "663190b709727f08d0400c79d5302bf36751b13b2aa6c37aa0a510c84be34ec6",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "cedfa4d258ffdb513c2b29f80381de2bbadd33505e11009b0f269e0ce1e52c33",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "88bb9161f7c3a90f28a984c18224e479413a8d770087fd264caf3e24247c0eac",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_anim_frames_80147B38",
+      "address": "0x801486b8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_anim_info_80147BF0",
+      "address": "0x80148770",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "EGSDisplayInitTextureAnimation",
+      "address": "0x800ccdec"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2InitTextureAnimation1",
+    "address": "0x801474e4",
+    "size": 64,
+    "file_offset": 812,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "eff34b09ec31e3783306c6d8d79950e99849679447f57b46523ebefee84cd77c",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146964",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2InitTextureAnimation1",
+    "guest_name": "sf_Museum2InitTextureAnimation1",
+    "address": "0x801474e4",
+    "size": 64,
+    "target_sha256": "eff34b09ec31e3783306c6d8d79950e99849679447f57b46523ebefee84cd77c",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "7130f8837ebce5cfa68b1bebf1cffd6bf482559911506952d717d7e3d7356554",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "3f5c4633bac7667fdab30d3c525588cc4addb0f95e932039c28a9356ab9b2af7",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_anim_frames_80147B28",
+      "address": "0x801486a8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_anim_info_80147B60",
+      "address": "0x801486e0",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "EGSDisplayInitTextureAnimation",
+      "address": "0x800ccdec"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2InitTextureAnimation3",
+    "address": "0x80147524",
+    "size": 64,
+    "file_offset": 876,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "4a008d1dc913c52e2b50b99b9de0f1ad522d40694f890eb50c6ced2fbf32f431",
+    "load_address": "0x801471b8",
+    "us_address": "0x801469a4",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2InitTextureAnimation3",
+    "guest_name": "sf_Museum2InitTextureAnimation3",
+    "address": "0x80147524",
+    "size": 64,
+    "target_sha256": "4a008d1dc913c52e2b50b99b9de0f1ad522d40694f890eb50c6ced2fbf32f431",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "e2633bc7d4bacc90da943eca2366d666d15d2a9c318cb5cece71ad84d716017a",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "eb31895e2ae8680a9c8591696f733f81e44c4f657bc29865a5a73b4db260e697",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_anim_frames_80147B30",
+      "address": "0x801486b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_anim_info_80147BA8",
+      "address": "0x80148728",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "EGSDisplayInitTextureAnimation",
+      "address": "0x800ccdec"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2InitTextureAnimation2",
+    "address": "0x80147564",
+    "size": 64,
+    "file_offset": 940,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "3ab68b2f07aacd33038f75ea1da0acc59c20acceba7ea06071b27e6b3dc16241",
+    "load_address": "0x801471b8",
+    "us_address": "0x801469e4",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2InitTextureAnimation2",
+    "guest_name": "sf_Museum2InitTextureAnimation2",
+    "address": "0x80147564",
+    "size": 64,
+    "target_sha256": "3ab68b2f07aacd33038f75ea1da0acc59c20acceba7ea06071b27e6b3dc16241",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "79e131498916c666491170d5b0604238e26d00f68519966e91f9f49da4d26425",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "a45d2ac88cd5ce8e136697f93bb039c0edc7986d7c92ddb21ea64fde3c4fcf98",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_anim_frames_80147B2C",
+      "address": "0x801486ac",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_anim_info_80147B84",
+      "address": "0x80148704",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "EGSDisplayInitTextureAnimation",
+      "address": "0x800ccdec"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2SoundObject",
+    "address": "0x801475a4",
+    "size": 76,
+    "file_offset": 1004,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "d1e2b3b572fc02dacf0da67bb71e3f4204b7bd0b7d403402ac6cce86be903b4f",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146a24",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2SoundObject",
+    "guest_name": "sf_Museum2SoundObject",
+    "address": "0x801475a4",
+    "size": 76,
+    "target_sha256": "d1e2b3b572fc02dacf0da67bb71e3f4204b7bd0b7d403402ac6cce86be903b4f",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "126fb7438c0a3bd309b4a31e3daef185adb1f0d38a6edae273cc44d7d560008e",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "76fbb98dcb40915d8c062c696dc5e12a7cef195264bc2b1ebf3c21fccab49a58",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [],
+    "external_functions": [
+     {
+      "name": "SysSoundIsXAPlaying",
+      "address": "0x8006c7dc"
+     },
+     {
+      "name": "sub_8006C7CC",
+      "address": "0x8006ce28"
+     },
+     {
+      "name": "sub_8006C620",
+      "address": "0x8006cc7c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2GuardKilled",
+    "address": "0x801475f0",
+    "size": 224,
+    "file_offset": 1080,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "83a6a1310d2d4491e88f7fe95b74481ecf29cb7149a70cd05d13c74ec360df08",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146a70",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2GuardKilled",
+    "guest_name": "sf_Museum2GuardKilled",
+    "address": "0x801475f0",
+    "size": 224,
+    "target_sha256": "83a6a1310d2d4491e88f7fe95b74481ecf29cb7149a70cd05d13c74ec360df08",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "300f60ccc7960f0227d1e9b76d2fa3b911e2cb3edcd711777295b6bae211efc9",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "1de2b728905381981477261ae91b26fade75bae8a9c98f5c27aee2e791bf2629",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_byte_80116B24",
+      "address": "0x8011770c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_museum2_half_80116AAE",
+      "address": "0x8011769a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_museum2_half_80116B00",
+      "address": "0x801176e8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "Museum2SoundObject",
+      "address": "0x801475a4"
+     },
+     {
+      "name": "sub_80017970",
+      "address": "0x80017eec"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2StartAlarm",
+    "address": "0x801476d0",
+    "size": 224,
+    "file_offset": 1304,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "3904671fb4feab2783058236559738c449ff99a646ba7a303db4e573a046107c",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146b50",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2StartAlarm",
+    "guest_name": "sf_Museum2StartAlarm",
+    "address": "0x801476d0",
+    "size": 224,
+    "target_sha256": "3904671fb4feab2783058236559738c449ff99a646ba7a303db4e573a046107c",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "a964050603167b7d2eaa70e304861766deb9a00432ffcbe6891dee756d8d4df7",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "2f841327b76146762cea22ab2c2ad0b1276f4a1f49d2840e9e955bbb03cb3bff",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_alarm_started",
+      "address": "0x801488ac",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_half_80116B00",
+      "address": "0x801176e8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_word_80116B0C",
+      "address": "0x801176f4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_80059FCC",
+      "address": "0x8005a628"
+     },
+     {
+      "name": "sub_80056F0C",
+      "address": "0x80057568"
+     },
+     {
+      "name": "SysSoundIsXAPlaying",
+      "address": "0x8006c7dc"
+     },
+     {
+      "name": "sub_8006C7CC",
+      "address": "0x8006ce28"
+     },
+     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x80016db0"
+     },
+     {
+      "name": "Museum2StartAlarm",
+      "address": "0x801476d0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2ClearObjectiveFlag",
+    "address": "0x801477b0",
+    "size": 68,
+    "file_offset": 1528,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "96fd6b347c3741b072f9333662e5a8d49a8debeaa771245b2d932a0804a92cf2",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146c30",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2ClearObjectiveFlag",
+    "guest_name": "sf_Museum2ClearObjectiveFlag",
+    "address": "0x801477b0",
+    "size": 68,
+    "target_sha256": "96fd6b347c3741b072f9333662e5a8d49a8debeaa771245b2d932a0804a92cf2",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "9a11d5aab9c2ba20a1ece59076ca3c647c000dfad7e3d2fe4a3dbaa27f84a504",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "aa115687747a52f95d846436c966ab5c64f405ee538100699b8d2d0783a5bd6e",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_half_80116AAE",
+      "address": "0x8011769a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2StartGenerator",
+    "address": "0x801477f4",
+    "size": 44,
+    "file_offset": 1596,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "0d1f77a536669b16b84fc852a28885607b2372f619bcce2d3cdd427a6406443e",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146c74",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2StartGenerator",
+    "guest_name": "sf_Museum2StartGenerator",
+    "address": "0x801477f4",
+    "size": 44,
+    "target_sha256": "0d1f77a536669b16b84fc852a28885607b2372f619bcce2d3cdd427a6406443e",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "68c8f947e074e0a7e5fe6657f6b5a813101c5300c13f2a7feea49cdc3ff80c27",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "8dede0b9c237ce0269c5a278c3e21571576981c5cc5d834a05af2cec022e056a",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [],
+    "external_functions": [
+     {
+      "name": "sub_8006BC98",
+      "address": "0x8006c2f4"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2StopChannel",
+    "address": "0x80147820",
+    "size": 36,
+    "file_offset": 1640,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "20dd1fa2549a735b0d1627986530eb14eb059d5eb0d84f7df4c1eb5f340846cd",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146ca0",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2StopChannel",
+    "guest_name": "sf_Museum2StopChannel",
+    "address": "0x80147820",
+    "size": 36,
+    "target_sha256": "20dd1fa2549a735b0d1627986530eb14eb059d5eb0d84f7df4c1eb5f340846cd",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "5e610b5175570c62ae3c6f9291e68258c1186aebca5b08e4651f84925e24a115",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "95ccffa8a4dd93ed250c74dd25bdfa12b461d588b43f7e586d1623c6ec468db3",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [],
+    "external_functions": [
+     {
+      "name": "sub_8006BE10",
+      "address": "0x8006c46c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2ObjectiveCheck",
+    "address": "0x80147844",
+    "size": 108,
+    "file_offset": 1676,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "3bd5105861cb8c53d7f78bfc96a89acd4fc8e797b8112d9abf870c52499a6330",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146cc4",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2ObjectiveCheck",
+    "guest_name": "sf_Museum2ObjectiveCheck",
+    "address": "0x80147844",
+    "size": 108,
+    "target_sha256": "3bd5105861cb8c53d7f78bfc96a89acd4fc8e797b8112d9abf870c52499a6330",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "c07b9fb47258c2a712e824a0fc4c8ecc1a96b805718e3bc93dce32dd2f3f892f",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "a86e4ea77908af9702f91d6d6d80d30489a4b4e1e8fff76366181daa1fbadb54",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_byte_80116B24",
+      "address": "0x8011770c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_8006C620",
+      "address": "0x8006cc7c"
+     },
+     {
+      "name": "LevelReportMissionFailed",
+      "address": "0x80018134"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2TriggerOnId",
+    "address": "0x801478b0",
+    "size": 52,
+    "file_offset": 1784,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "3d1b4cb404129f8ef7e290276dbb7b19d6ffce9b888216dd7b7e299576e358ee",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146d30",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2TriggerOnId",
+    "guest_name": "sf_Museum2TriggerOnId",
+    "address": "0x801478b0",
+    "size": 52,
+    "target_sha256": "3d1b4cb404129f8ef7e290276dbb7b19d6ffce9b888216dd7b7e299576e358ee",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "7c090580f34247604b163ead93f8cdb5e958df072353d5421e37275d3515241f",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "bc634f9ce1f5a87911b14f5e9e4cb508f427a5ab209512c0ccc0cc51069ef0a8",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_half_80116B00",
+      "address": "0x801176e8",
+      "size": 2,
+      "access_width": 2
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "Museum2StartAlarm",
+      "address": "0x801476d0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2ObjectiveOpen",
+    "address": "0x801478e4",
+    "size": 72,
+    "file_offset": 1836,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "123e9151d96f0c064543024eb13a676f9dceea2dc96a65c8ba86e603d6aa2145",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146d64",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2ObjectiveOpen",
+    "guest_name": "sf_Museum2ObjectiveOpen",
+    "address": "0x801478e4",
+    "size": 72,
+    "target_sha256": "123e9151d96f0c064543024eb13a676f9dceea2dc96a65c8ba86e603d6aa2145",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "65c141dd6ef1143bec09cf09d5bdda533b8b2e47183d73e82120c287a598c76f",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "18b2a924257ec6d3844ea4238b50f963945784ea7eefb726ccce9b19f89b5bc6",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_byte_80116B24",
+      "address": "0x8011770c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2ObjectMovie",
+    "address": "0x8014792c",
+    "size": 188,
+    "file_offset": 1908,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "7d3d21d5df84409ca4b35d2a9129ebc6f89048c6a972060a9aeb1fcfd8c95a76",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146dac",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2ObjectMovie",
+    "guest_name": "sf_Museum2ObjectMovie",
+    "address": "0x8014792c",
+    "size": 188,
+    "target_sha256": "7d3d21d5df84409ca4b35d2a9129ebc6f89048c6a972060a9aeb1fcfd8c95a76",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "621e9559cae870cee8f04e0ecb9e09468c1625272a2552b5f6f77742dbea3df7",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "c50de375ff2d83b332f10e51d22d5035319c826513807cf4b3219071006412e2",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_movie_8014682C",
+      "address": "0x801473b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_data_80147C4C",
+      "address": "0x801487cc",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117780",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "ObjectDoMovieEx",
+      "address": "0x8002a828"
+     },
+     {
+      "name": "sub_800CD818",
+      "address": "0x800cde54"
+     },
+     {
+      "name": "sub_8006C2E4",
+      "address": "0x8006c940"
+     },
+     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x80016db0"
+     },
+     {
+      "name": "Museum2StartAlarm",
+      "address": "0x801476d0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2CameraCut",
+    "address": "0x801479e8",
+    "size": 180,
+    "file_offset": 2096,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "861172237f66422f030e5c3e2d9a2065b1352459816763e57022800d3b1316c4",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146e68",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2CameraCut",
+    "guest_name": "sf_Museum2CameraCut",
+    "address": "0x801479e8",
+    "size": 180,
+    "target_sha256": "861172237f66422f030e5c3e2d9a2065b1352459816763e57022800d3b1316c4",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "baea22643315f05359036a7614db3a1114a563d1fc126b4d944ced10a8c6b30c",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "223e2ddffd424af8d1e740ffcb5f07f9e322ee67755471d91c4edd5b514cf076",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_name_80146834",
+      "address": "0x801473b8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_80082044",
+      "address": "0x800826a0"
+     },
+     {
+      "name": "sub_8002CFAC",
+      "address": "0x8002d534"
+     },
+     {
+      "name": "GameCameraRequestCutToBehind",
+      "address": "0x80020778"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2LockedMessage",
+    "address": "0x80147a9c",
+    "size": 16,
+    "file_offset": 2276,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "1bff096700eba4fda772d5586d23f468f8e5ce22e7f5571a61e95c44b8216280",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146f1c",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2LockedMessage",
+    "guest_name": "sf_Museum2LockedMessage",
+    "address": "0x80147a9c",
+    "size": 16,
+    "target_sha256": "1bff096700eba4fda772d5586d23f468f8e5ce22e7f5571a61e95c44b8216280",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "064af8f21442e4158b61eaa3c76404a0c0a7214d1214e129b91b4e19eb0b5fa9",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "7d7f0af29fd9ccc3f2c90674d27e11cc514a615d436617b930b1a49a87870454",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gLockCodeRequiredMsg",
+      "address": "0x80116ee4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2UseString",
+    "address": "0x80147aac",
+    "size": 188,
+    "file_offset": 2292,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "e83d376e63c30def0acbf296c665de8ac3823c5c5abba5d7efa26bf4f9e7d031",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146f2c",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2UseString",
+    "guest_name": "sf_Museum2UseString",
+    "address": "0x80147aac",
+    "size": 188,
+    "target_sha256": "e83d376e63c30def0acbf296c665de8ac3823c5c5abba5d7efa26bf4f9e7d031",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "44ecddf45f454c9429f721f12d5261185914d1e62f0ca18fe12347c670e82ded",
+    "guest_source": "src/xport/overlays/museum2/counterparts.c",
+    "guest_body_sha256": "dfb918c8ee3db107e38acc5d40a22d732a765bff503f9eba6eaa0e352ed5a55a",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117780",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_msg_80147B20",
+      "address": "0x801486a0",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2UpdateObjective",
+    "address": "0x80147b68",
+    "size": 184,
+    "file_offset": 2480,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "57aa4dea7078711f579ffee78157b847b1b6453221c02d401d4c46192c199452",
+    "load_address": "0x801471b8",
+    "us_address": "0x80146fe8",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2UpdateObjective",
+    "guest_name": "sf_Museum2UpdateObjective",
+    "address": "0x80147b68",
+    "size": 184,
+    "target_sha256": "57aa4dea7078711f579ffee78157b847b1b6453221c02d401d4c46192c199452",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "33fc9e9107979e6e423f7cd8c19cf84ad3b7dcc6bca0edb849d1350e397c58c0",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "474326b77ad23cea0edc0304ec2daa876a42807804a4af1b729fbe4b83ce2a16",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_word_80116B2C",
+      "address": "0x80117714",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_word_80116B20",
+      "address": "0x80117708",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_byte_80116B24",
+      "address": "0x8011770c",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gObjPlayer",
+      "address": "0x80117784",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_word_801162E0",
+      "address": "0x80116ec0",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_80017530",
+      "address": "0x80017aac"
+     },
+     {
+      "name": "sf_museum2_strlen",
+      "address": "0x800ed52c"
+     },
+     {
+      "name": "sub_80092808",
+      "address": "0x80092d54"
+     },
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x800181a8"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2DisarmGuard",
+    "address": "0x80147c20",
+    "size": 156,
+    "file_offset": 2664,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "737c267eb44b1e568ae8f4791f239dec12c845da39d15138a84332a780276f8f",
+    "load_address": "0x801471b8",
+    "us_address": "0x801470a0",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2DisarmGuard",
+    "guest_name": "sf_Museum2DisarmGuard",
+    "address": "0x80147c20",
+    "size": 156,
+    "target_sha256": "737c267eb44b1e568ae8f4791f239dec12c845da39d15138a84332a780276f8f",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "ac5d2f1bd2af0153dc6d2641c9b76721118bcc69c5703db427be5c74d4b849f6",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "10454cbab7508180ee05d9888438f79e7f71f91bf4fda30cc59960e2e6543da8",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_half_80116AAE",
+      "address": "0x8011769a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_museum2_half_80116B00",
+      "address": "0x801176e8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_word_80116B0C",
+      "address": "0x801176f4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_80056994",
+      "address": "0x80056ff0"
+     },
+     {
+      "name": "NPCSetCopDeactivateCallback",
+      "address": "0x800675ac"
+     },
+     {
+      "name": "Museum2ClearObjectiveFlag",
+      "address": "0x801477b0"
+     },
+     {
+      "name": "SysExeTickQueueTimer",
+      "address": "0x80016db0"
+     },
+     {
+      "name": "Museum2StartAlarm",
+      "address": "0x801476d0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2GuardDefeated",
+    "address": "0x80147cbc",
+    "size": 212,
+    "file_offset": 2820,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "fb8ea71395f97d6c196af22ee55c3b5ec61229554ae7c9b7b9e83ad173b8dc88",
+    "load_address": "0x801471b8",
+    "us_address": "0x8014713c",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2GuardDefeated",
+    "guest_name": "sf_Museum2GuardDefeated",
+    "address": "0x80147cbc",
+    "size": 212,
+    "target_sha256": "fb8ea71395f97d6c196af22ee55c3b5ec61229554ae7c9b7b9e83ad173b8dc88",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "7c007163b8b4832c5f523d682d4abf3f053b37f08ad582dc0ee8369a2e3a8b02",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "556ae2615bc62084053f13d6e3c710b9849811cdabdc5faeb18935e0b16585a9",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_half_80116B00",
+      "address": "0x801176e8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gObjPlayer",
+      "address": "0x80117784",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_80061328",
+      "address": "0x80061984"
+     },
+     {
+      "name": "SysSoundIsXAPlaying",
+      "address": "0x8006c7dc"
+     },
+     {
+      "name": "sub_8006C7CC",
+      "address": "0x8006ce28"
+     },
+     {
+      "name": "sub_8006C620",
+      "address": "0x8006cc7c"
+     },
+     {
+      "name": "CASRequestAction",
+      "address": "0x800294c4"
+     },
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x800181a8"
+     },
+     {
+      "name": "sub_8003320C",
+      "address": "0x80033794"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2GuardEvent",
+    "address": "0x80147d90",
+    "size": 324,
+    "file_offset": 3032,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "7f86cd6e6fcce47cf71b04ba49adbcb3e91529d41ce0bf0de8c4d8abb71cba2c",
+    "load_address": "0x801471b8",
+    "us_address": "0x80147210",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2GuardEvent",
+    "guest_name": "sf_Museum2GuardEvent",
+    "address": "0x80147d90",
+    "size": 324,
+    "target_sha256": "7f86cd6e6fcce47cf71b04ba49adbcb3e91529d41ce0bf0de8c4d8abb71cba2c",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "2003552e7c0502361869de6a2e92a624f71e33b7117d853188c5b909888c1c72",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "6615555cbf66ccbd8f71e2aa3953e3b62943300acc95cbf51167bc4bab26ffa5",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_half_80116B00",
+      "address": "0x801176e8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_museum2_word_80115FB8",
+      "address": "0x80116c1c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_museum2_half_80116AAE",
+      "address": "0x8011769a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "Museum2GuardDefeated",
+      "address": "0x80147cbc"
+     },
+     {
+      "name": "Museum2DisarmGuard",
+      "address": "0x80147c20"
+     },
+     {
+      "name": "Museum2StartAlarm",
+      "address": "0x801476d0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2GuardHit",
+    "address": "0x80147ed4",
+    "size": 176,
+    "file_offset": 3356,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "0fe712b039400062f7ef408f5518099aafb070caf6e95e38aeb50ff605d40851",
+    "load_address": "0x801471b8",
+    "us_address": "0x80147354",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2GuardHit",
+    "guest_name": "sf_Museum2GuardHit",
+    "address": "0x80147ed4",
+    "size": 176,
+    "target_sha256": "0fe712b039400062f7ef408f5518099aafb070caf6e95e38aeb50ff605d40851",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "8abe816489c1982ab9bdb437dfb7af840ebb570ed183bb76b1ea48ab1b089c7b",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "ae1f32fe40c97ef6824bd394f27e2dd18c0c6d9581fa37a16e8404ed828231e0",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_half_80116B00",
+      "address": "0x801176e8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_museum2_half_80116AAE",
+      "address": "0x8011769a",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "Museum2GuardDefeated",
+      "address": "0x80147cbc"
+     },
+     {
+      "name": "Museum2DisarmGuard",
+      "address": "0x80147c20"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "Museum2ObjectiveOpenForId",
+    "address": "0x80147f84",
+    "size": 76,
+    "file_offset": 3532,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "7c20a8c3ca0d50a3531402448596ec1a06b9c92024048e512e8d7c34587fb059",
+    "load_address": "0x801471b8",
+    "us_address": "0x80147404",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "Museum2ObjectiveOpenForId",
+    "guest_name": "sf_Museum2ObjectiveOpenForId",
+    "address": "0x80147f84",
+    "size": 76,
+    "target_sha256": "7c20a8c3ca0d50a3531402448596ec1a06b9c92024048e512e8d7c34587fb059",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "e22956f1f76d98876feaf1f3d8f4727e6652fcf81498059ac0de51b7c32b4aa5",
+    "guest_source": "src/xport/overlays/museum2/leaves.c",
+    "guest_body_sha256": "f26e0faf1190f7eb6fd60aeeab935b4cc3aa1c34313fc598355e8dbfd971652d",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_museum2_half_80116B00",
+      "address": "0x801176e8",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x80117584",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-e",
+    "version": "SCES_019.10_MAIN",
+    "bank": "MUSEUM2",
+    "name": "TGTMUSEUM2ObjDispatch",
+    "address": "0x80148448",
+    "size": 556,
+    "file_offset": 4752,
+    "file_sha256": "1b1f30e52409eedab472f37d80ab7592f55c1af66a3eab359b64ccae8b0494b9",
+    "target_sha256": "f02b2365ceb876a5577b9d0d6e0f6e1d071666bf522eb7d1d9aace647b0ed486",
+    "load_address": "0x801471b8",
+    "us_address": "0x801478c8",
+    "located": "unique_masked_copy"
+   },
+   "bank": "MUSEUM2",
+   "header": "include/sf/overlay_museum2.h",
+   "header_sha256": "dbbf16bcf734af1f95995378c90273d144adef70faa1fac50ee4f49488d67ad8",
+   "function": {
+    "name": "TGTMUSEUM2ObjDispatch",
+    "guest_name": "sf_TGTMUSEUM2ObjDispatch",
+    "address": "0x80148448",
+    "size": 556,
+    "target_sha256": "f02b2365ceb876a5577b9d0d6e0f6e1d071666bf522eb7d1d9aace647b0ed486",
+    "native_source": "src/overlays/museum2.c",
+    "native_body_sha256": "019c4c2f0a892ada9c27989a49732d9a0903e10265943c17737545eafb4796cd",
+    "guest_source": "src/xport/overlays/museum2/counterparts.c",
+    "guest_body_sha256": "16dc4f1b991fa2929252a7c3cb9e42ce4a872ced2eef4da552a1f402cd0b1b93",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_m2win_info",
+      "address": "0x8011695c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2win_pathscale_8010B760",
+      "address": "0x8010c278",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_m2win_target_80147C54",
+      "address": "0x801487d4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_m2win_PathHandleEx",
+      "address": "0x80023298"
+     },
+     {
+      "name": "sf_m2win_SysPostMessage",
+      "address": "0x800158e0"
+     },
+     {
+      "name": "sf_m2win_CobjAddWindowGobj",
+      "address": "0x8007438c"
+     },
+     {
+      "name": "sf_m2win_CobjRemoveWindowGobj",
+      "address": "0x8007447c"
+     },
+     {
+      "name": "sf_m2win_TargetInitGobj",
+      "address": "0x80032d0c"
+     },
+     {
+      "name": "LevelCreateGOBJ",
+      "address": "0x8014d4d4",
+      "bank": "INIT",
+      "identity_evidence": "INIT.OVL stays resident below the level bank while a level runs (level banks are loaded at 0x80146630 and call INIT entries); 0x8014C94C is the INIT entry LevelCreateGOBJ (prototype SIPHON.MAP LevelCreateGOBJ, INIT 0x801463A4), preceded by jr ra."
+     },
+     {
+      "name": "ObjectMakeMinimumBox",
+      "address": "0x8014f2d8",
+      "bank": "INIT",
+      "identity_evidence": "INIT.OVL routine ObjectMakeMinimumBox 0x8014E748 (already bound by INIT SWITCHObjInit); INIT stays resident below the level bank while MUSEUM2 runs (carve.py co-resident INIT transfers)"
+     },
+     {
+      "name": "InitAttachObjectPath",
+      "address": "0x8015442c",
+      "bank": "INIT",
+      "identity_evidence": "INIT.OVL routine InitAttachObjectPath 0x8015389C (matched INIT row; prototype PathSetupEX); INIT stays resident below the level bank while MUSEUM2 runs (carve.py co-resident INIT transfers)"
+     }
+    ],
+    "rodata": {
+     "address": "0x801473c4",
+     "size": 164,
+     "target_sha256": "c488c62dca127fc60271ce3b5290708518626eabac21a8564a7d006c605adc81",
+     "unowned_alignment_pad": {
+      "bytes": 4,
+      "reason": "The 41 destinations occupy 164 bytes. GCC emits four trailing zero bytes for section alignment. They are outside the jump table."
+     }
+    }
+   }
+  }
+ ]
+}

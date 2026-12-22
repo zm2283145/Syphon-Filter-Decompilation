@@ -1,0 +1,873 @@
+{
+ "schema_version": 1,
+ "tool": "regional/overlays/prove_banks.py",
+ "version": "SCES_019.14_MAIN",
+ "bank": "SUBWAY2",
+ "evidence": {
+  "bank": "SUBWAY2",
+  "load_address": "0x80147330",
+  "loader": {
+   "symbol": "SfStateOverlayBase_80146630",
+   "value": "0x80147330",
+   "routine": "SfSysStateApply",
+   "address": "0x800167f0",
+   "size": 416,
+   "target_sha256": "9af5104944331652a69b869627c2dbc629fb7017a77214bcd9019303496ce38d"
+  },
+  "same_bank_calls_checked": 0,
+  "functions": 13,
+  "bytes": 2620,
+  "us_functions": 14,
+  "us_bytes": 3860
+ },
+ "skipped": [],
+ "entries": [
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2FinishBombCountdown",
+    "address": "0x80147660",
+    "size": 276,
+    "file_offset": 816,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "455a52c991f57441f273c73fdba7f3255eea018d5f945fe01ddd11406cbedaa8",
+    "load_address": "0x80147330",
+    "us_address": "0x80146930",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2FinishBombCountdown",
+    "guest_name": "sf_Subway2FinishBombCountdown",
+    "address": "0x80147660",
+    "size": 276,
+    "target_sha256": "455a52c991f57441f273c73fdba7f3255eea018d5f945fe01ddd11406cbedaa8",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "d555bd8bc3ff15727b91903f0c13053e6492854a44f0d9a3507dbbae720ad649",
+    "guest_source": "src/xport/overlays/subway2/counterparts.c",
+    "guest_body_sha256": "cc2186965cd806a4b5633327e23bcbf07a5bc0d62d0d06356617a1e471f24bc3",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_subway2_countdown_objects_80115CCC",
+      "address": "0x80116a9c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_half_801478B8",
+      "address": "0x801485ec",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_subway2_rubble_801478BC",
+      "address": "0x801485f0",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_subway2_agent_801478B4",
+      "address": "0x801485e8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_byte_801478C0",
+      "address": "0x801485f4",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_subway2_byte_801478C4",
+      "address": "0x801485f8",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "ObjectBigExplosionFX",
+      "address": "0x8002b324"
+     },
+     {
+      "name": "DamageExplosion",
+      "address": "0x8006b540"
+     },
+     {
+      "name": "NPCActivateGobj",
+      "address": "0x80067384"
+     },
+     {
+      "name": "SysPlayXA",
+      "address": "0x8006d078"
+     },
+     {
+      "name": "InterfaceCountdownAbort",
+      "address": "0x80040ce0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2BombDamaged",
+    "address": "0x80147774",
+    "size": 92,
+    "file_offset": 1092,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "ad1af16084faf0cf6b349a07e3100296ba1b12aa32e23ab95a1de61192188584",
+    "load_address": "0x80147330",
+    "us_address": "0x80146a44",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2BombDamaged",
+    "guest_name": "sf_Subway2BombDamaged",
+    "address": "0x80147774",
+    "size": 92,
+    "target_sha256": "ad1af16084faf0cf6b349a07e3100296ba1b12aa32e23ab95a1de61192188584",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "9084ae4d5f674e07780383eff07be65187fbf47f44d178bace959dce25e9bce1",
+    "guest_source": "src/xport/overlays/subway2/leaves.c",
+    "guest_body_sha256": "df53e8006c048aaa7ec3170b2a27eaf39b29c007f394171b14346cb2d89e13b5",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_subway2_word_80116AB0",
+      "address": "0x80117794",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_80066A74",
+      "address": "0x800674c4"
+     },
+     {
+      "name": "sf_subway2_ObjectBombDamagedCallback",
+      "address": "0x80092218"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2ObjectHit",
+    "address": "0x801477d0",
+    "size": 344,
+    "file_offset": 1184,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "766c2de3d5fa6e5bd7d389f5a8c70d988429424c72d1459c2a7a1d82ec452fea",
+    "load_address": "0x80147330",
+    "us_address": "0x80146aa0",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2ObjectHit",
+    "guest_name": "sf_Subway2ObjectHit",
+    "address": "0x801477d0",
+    "size": 344,
+    "target_sha256": "766c2de3d5fa6e5bd7d389f5a8c70d988429424c72d1459c2a7a1d82ec452fea",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "010cfd15bf833409042b3b525d0536318cae8cd9d91f8ad1ab193e35aad7ea32",
+    "guest_source": "src/xport/overlays/subway2/leaves.c",
+    "guest_body_sha256": "89adfee48065f92c500f8be52b7fdf32c816522ca8e08fbe9c5516ea908dfe7f",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x80116a9c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117878",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_byte_80116960",
+      "address": "0x80117640",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_subway2_byte_801478C0",
+      "address": "0x801485f4",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sub_80066B08",
+      "address": "0x80067558"
+     },
+     {
+      "name": "ObjectBombDeath",
+      "address": "0x800922c8"
+     },
+     {
+      "name": "sf_subway2_func_80146930",
+      "address": "0x80147660"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2StartGenerators",
+    "address": "0x80147928",
+    "size": 64,
+    "file_offset": 1528,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "dbabdf80debfe27e017b2e25a14ed23b0682a4dd914eaf4f87e1d9acc30ef70d",
+    "load_address": "0x80147330",
+    "us_address": "0x80146bf8",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2StartGenerators",
+    "guest_name": "sf_Subway2StartGenerators",
+    "address": "0x80147928",
+    "size": 64,
+    "target_sha256": "dbabdf80debfe27e017b2e25a14ed23b0682a4dd914eaf4f87e1d9acc30ef70d",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "81de1c51a8bb11d49b88ff5a5ba317f664600c99d6b00665c9b28655de84e254",
+    "guest_source": "src/xport/overlays/subway2/leaves.c",
+    "guest_body_sha256": "fd4438ac3693016a7e41a1b651591cbe6cbc0455d405ab4dfac939dbf92ebde6",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [],
+    "external_functions": [
+     {
+      "name": "sub_8006BC98",
+      "address": "0x8006c6f0"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2StopChannels",
+    "address": "0x80147968",
+    "size": 48,
+    "file_offset": 1592,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "8d523583297b44412b5167e574f89a9a2f01489734efabee997731612de57203",
+    "load_address": "0x80147330",
+    "us_address": "0x80146c38",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2StopChannels",
+    "guest_name": "sf_Subway2StopChannels",
+    "address": "0x80147968",
+    "size": 48,
+    "target_sha256": "8d523583297b44412b5167e574f89a9a2f01489734efabee997731612de57203",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "862cb3b42658d90a4b647872c78d86b31c757e7adac4ee9a544d065abbb493e4",
+    "guest_source": "src/xport/overlays/subway2/leaves.c",
+    "guest_body_sha256": "e81071f2818b6a73ac28e9476c73c44d8e0403c97826ac7dcd84d762389d1285",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [],
+    "external_functions": [
+     {
+      "name": "sub_8006BE10",
+      "address": "0x8006c868"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2ExitCheck",
+    "address": "0x80147998",
+    "size": 184,
+    "file_offset": 1640,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "4ec3cf26a322c41fa716be015a43700d2fd7d4bc1e21d49360845071a9edaf50",
+    "load_address": "0x80147330",
+    "us_address": "0x80146c68",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2ExitCheck",
+    "guest_name": "sf_Subway2ExitCheck",
+    "address": "0x80147998",
+    "size": 184,
+    "target_sha256": "4ec3cf26a322c41fa716be015a43700d2fd7d4bc1e21d49360845071a9edaf50",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "2a79e909e608a12b2c51d347123a61763bd0804426624d52c93f3671ce5ab705",
+    "guest_source": "src/xport/overlays/subway2/counterparts.c",
+    "guest_body_sha256": "c07e3c46c8313294a9eeda3cd154989a9c5bf985aa3d49de13c5d14e998dbb41",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_subway2_mission_failed_80116B24",
+      "address": "0x80117804",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_subway2_gObjectives_8011699C",
+      "address": "0x8011767c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_msg_80147888",
+      "address": "0x801485bc",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_subway2_SysPlayXA",
+      "address": "0x8006d078"
+     },
+     {
+      "name": "sf_subway2_sub_8008B974",
+      "address": "0x8008c120"
+     },
+     {
+      "name": "sf_subway2_TextStatusMessage",
+      "address": "0x800867ac"
+     },
+     {
+      "name": "sf_subway2_ObjectBombDeath3",
+      "address": "0x800922c8"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2CompleteObjective",
+    "address": "0x80147a50",
+    "size": 40,
+    "file_offset": 1824,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "50036856cb964fe8eaf9f337d939be2ad287dc7e5cdf5e7e0c433ba9cce949a1",
+    "load_address": "0x80147330",
+    "us_address": "0x80146d20",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2CompleteObjective",
+    "guest_name": "sf_Subway2CompleteObjective",
+    "address": "0x80147a50",
+    "size": 40,
+    "target_sha256": "50036856cb964fe8eaf9f337d939be2ad287dc7e5cdf5e7e0c433ba9cce949a1",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "f0532723c86971ea9a99f25e4194854556123a8e8bfe270a1e5dc71c72685da7",
+    "guest_source": "src/xport/overlays/subway2/leaves.c",
+    "guest_body_sha256": "9b177095f10331202c2bc504397e2a64d3c527f1047fc1b836778220eb95ad99",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_subway2_byte_801478C4",
+      "address": "0x801485f8",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x8001859c"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2BombPickup",
+    "address": "0x80147a78",
+    "size": 340,
+    "file_offset": 1864,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "c9418b2eb6f98d444a7f5e8b3e9aa7063f9726f7ddce7e0b27f7227db5931b5d",
+    "load_address": "0x80147330",
+    "us_address": "0x80146d48",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2BombPickup",
+    "guest_name": "sf_Subway2BombPickup",
+    "address": "0x80147a78",
+    "size": 340,
+    "target_sha256": "c9418b2eb6f98d444a7f5e8b3e9aa7063f9726f7ddce7e0b27f7227db5931b5d",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "1bc43d890472ed6af774e5dd665c16261e8fbd9266eac2fed57c8466d9d84d2b",
+    "guest_source": "src/xport/overlays/subway2/leaves.c",
+    "guest_body_sha256": "18a610ee80fa16c17ccf5271109c277dd93d6d3d366af8914bf39baa7d231841",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x80116a9c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117878",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_half_801478B8",
+      "address": "0x801485ec",
+      "size": 2,
+      "access_width": 2
+     },
+     {
+      "name": "sf_subway2_word_80147874",
+      "address": "0x801485a8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_byte_801478C0",
+      "address": "0x801485f4",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "gObjectives",
+      "address": "0x8011767c",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "WeaponAdd",
+      "address": "0x80045d7c"
+     },
+     {
+      "name": "TextStatusMessage",
+      "address": "0x800867ac"
+     },
+     {
+      "name": "sub_8006C620",
+      "address": "0x8006d078"
+     },
+     {
+      "name": "LevelObjectiveComplete",
+      "address": "0x8001859c"
+     },
+     {
+      "name": "sub_800453A4",
+      "address": "0x80045df4"
+     },
+     {
+      "name": "InterfaceStartCountdown",
+      "address": "0x80040c34"
+     },
+     {
+      "name": "sf_subway2_func_80146930",
+      "address": "0x80147660"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2BombDisarm",
+    "address": "0x80147bcc",
+    "size": 316,
+    "file_offset": 2204,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "e49dbd728a120b92606a9bf755c108721001c36df8b595d4a9c000d9b74927e4",
+    "load_address": "0x80147330",
+    "us_address": "0x80146e9c",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2BombDisarm",
+    "guest_name": "sf_Subway2BombDisarm",
+    "address": "0x80147bcc",
+    "size": 316,
+    "target_sha256": "e49dbd728a120b92606a9bf755c108721001c36df8b595d4a9c000d9b74927e4",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "b27c81d21f29ce5133ca6c0ffcb371d96138b9de9a312ca58bacc2139d7966dd",
+    "guest_source": "src/xport/overlays/subway2/leaves.c",
+    "guest_body_sha256": "b3f60d6511371bc0d74350d4c55b97aadc9845efcb6c4785ab7c14acc95773a7",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x80116a9c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117878",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_byte_801478C8",
+      "address": "0x801485fc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_subway2_byte_801478CC",
+      "address": "0x80148600",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_subway2_word_80147884",
+      "address": "0x801485b8",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "ObjectInvisibleMatchToRefID",
+      "address": "0x8002aea4"
+     },
+     {
+      "name": "sub_8006C620",
+      "address": "0x8006d078"
+     },
+     {
+      "name": "TextStatusMessage",
+      "address": "0x800867ac"
+     },
+     {
+      "name": "sub_800861AC",
+      "address": "0x80086c54"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2QuipObject",
+    "address": "0x80147d08",
+    "size": 544,
+    "file_offset": 2520,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "9827f6e3a37f04b2e46fab1d0bd34ebaeff82946c5e182bef555135c65eda095",
+    "load_address": "0x80147330",
+    "us_address": "0x80146fd8",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2QuipObject",
+    "guest_name": "sf_Subway2QuipObject",
+    "address": "0x80147d08",
+    "size": 544,
+    "target_sha256": "9827f6e3a37f04b2e46fab1d0bd34ebaeff82946c5e182bef555135c65eda095",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "53611a7868a0b59d7e1d894c60a78f3cb660e1e79bde73fdfea649f431531462",
+    "guest_source": "src/xport/overlays/subway2/counterparts.c",
+    "guest_body_sha256": "8995a7c63bc15ee2c3b11f2a544c8120bcc8c2d380a57b2b7743f724a9243c57",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x80116a9c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_models_80116B98",
+      "address": "0x80117878",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_word_8012F9B8",
+      "address": "0x801306d8",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_byte_801478C0",
+      "address": "0x801485f4",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_subway2_byte_801478C4",
+      "address": "0x801485f8",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_subway2_byte_801478C8",
+      "address": "0x801485fc",
+      "size": 1,
+      "access_width": 1
+     },
+     {
+      "name": "sf_subway2_byte_801478CC",
+      "address": "0x80148600",
+      "size": 1,
+      "access_width": 1
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_subway2_ObjectInvisibleMatchToRefID",
+      "address": "0x8002aea4"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2ObjectiveTarget",
+    "address": "0x80147f28",
+    "size": 184,
+    "file_offset": 3064,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "efb6a083ae5193bc01b37eab80bfdb8e69f12afe4ade065c02439b66b154dd2b",
+    "load_address": "0x80147330",
+    "us_address": "0x801471f8",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2ObjectiveTarget",
+    "guest_name": "sf_Subway2ObjectiveTarget",
+    "address": "0x80147f28",
+    "size": 184,
+    "target_sha256": "efb6a083ae5193bc01b37eab80bfdb8e69f12afe4ade065c02439b66b154dd2b",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "004f7e89354be3785cc1bbfc9b0b97661dd67e6639d66257d4b11770cdda5f7b",
+    "guest_source": "src/xport/overlays/subway2/counterparts.c",
+    "guest_body_sha256": "89f23398d158e3424dca1c0db482a814bad50781c2ebe325a8947f10695032ff",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x80116a9c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_gObjectives_8011699C",
+      "address": "0x8011767c",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": [
+     {
+      "name": "sf_subway2_LevelObjectiveAdd",
+      "address": "0x80018854"
+     }
+    ]
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2GetWord",
+    "address": "0x80147fe0",
+    "size": 16,
+    "file_offset": 3248,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "399d1bd99a3ffbc347d0f5b508ac201760596f6d32eaae16becb209e3cd8935b",
+    "load_address": "0x80147330",
+    "us_address": "0x801472b0",
+    "located": "repeated_body_between_found_neighbours",
+    "copies": [
+     "0xcb0",
+     "0xd5c"
+    ]
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2GetWord",
+    "guest_name": "sf_Subway2GetWord",
+    "address": "0x80147fe0",
+    "size": 16,
+    "target_sha256": "399d1bd99a3ffbc347d0f5b508ac201760596f6d32eaae16becb209e3cd8935b",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "90984af28377d2aa6b891ce7b2a569b52187462bb55b7ba5e5ed0598759705c9",
+    "guest_source": "src/xport/overlays/subway2/leaves.c",
+    "guest_body_sha256": "7d8ab49f3c46dfc0b1057fe5cea17ecc85c9ab8c257f3de04169a3918b479d39",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "sf_subway2_word_80147878",
+      "address": "0x801485ac",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  },
+  {
+   "row": {
+    "build": "pal-s",
+    "version": "SCES_019.14_MAIN",
+    "bank": "SUBWAY2",
+    "name": "Subway2SelectMessage",
+    "address": "0x80147ff0",
+    "size": 172,
+    "file_offset": 3264,
+    "file_sha256": "085277e4670b2da627f7304eae0b287fca27c2aebb503601f052b336bb4de7fb",
+    "target_sha256": "a431eedb98141c8715c42787c87163b09ad5c0c95f43e468c3ed34d0f7f108a0",
+    "load_address": "0x80147330",
+    "us_address": "0x801472c0",
+    "located": "unique_masked_copy"
+   },
+   "bank": "SUBWAY2",
+   "header": "include/sf/overlay_subway2.h",
+   "header_sha256": "e7dd0acad068b3884aab60c80cd3689d83059cbe2da41f0008dc8d24b8443367",
+   "function": {
+    "name": "Subway2SelectMessage",
+    "guest_name": "sf_Subway2SelectMessage",
+    "address": "0x80147ff0",
+    "size": 172,
+    "target_sha256": "a431eedb98141c8715c42787c87163b09ad5c0c95f43e468c3ed34d0f7f108a0",
+    "native_source": "src/overlays/subway2.c",
+    "native_body_sha256": "fc10f507d3fa3f97ffa135260409d50b76c7d75a74756ed4f77e57258ae13159",
+    "guest_source": "src/xport/overlays/subway2/leaves.c",
+    "guest_body_sha256": "30146f9f8c87f458698440943b4fd22764cdfb2a490b0c9566aaf5fe45d0cf7c",
+    "compiler": "gcc-2.7.2-psx",
+    "compiler_extra_flags": [],
+    "assembler_flags": [],
+    "global_symbols": [
+     {
+      "name": "gameObjectsInfo",
+      "address": "0x80116a9c",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "gameObjectsModelInfo",
+      "address": "0x80117878",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_word_8010DE88",
+      "address": "0x8010eae0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_word_8014787C",
+      "address": "0x801485b0",
+      "size": 4,
+      "access_width": 4
+     },
+     {
+      "name": "sf_subway2_word_80147880",
+      "address": "0x801485b4",
+      "size": 4,
+      "access_width": 4
+     }
+    ],
+    "external_functions": []
+   }
+  }
+ ]
+}

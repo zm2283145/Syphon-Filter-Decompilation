@@ -2108,6 +2108,43 @@ The files are outside `regional/joint` because `link/pal.json` fingerprints
 that directory. The largest remaining blockers are startup-cleared arrays,
 SDK routines with relocations, and initializers that hold pointers.
 
+## PAL round 82 and overlay transfer (2026-12-21)
+
+**MAIN C** (`round82-000.json`), each routine built twice without cache:
+
+| Routine | Releases | Bytes |
+| --- | --- | ---: |
+| `PickupObjectTake` | all five PAL | 1,504 |
+| `iTextGetWindowOffsets` | Italian, French, German, Spanish | 112 |
+| `InterfaceModeInfraredAnimate` | Italian | 1,940 |
+| `EGSDisplaySort` | Italian, English, Spanish / French, German | 3,964 / 3,744 |
+| `iTextAddStringCommon` | Italian, French, German, Spanish / English | 1,944 / 2,076 |
+| `JoystickUpdateLook` | all five PAL | 5,932 |
+
+`PickupObjectTake`, `EGSDisplaySort`, `iTextAddStringCommon` and
+`JoystickUpdateLook` use the same source branches as Japan (rounds 28-30),
+with small PAL differences. `EGSDisplaySort` and `JoystickUpdateLook` keep the
+US forced labels. The PAL `EGSDisplaySort` rows also need `--absolute-la` and
+two more `--absolute-externs` names, because retail reaches those symbols
+without `gp`. The US build is byte-identical.
+**Label correction.** The PAL rows for `JoystickUpdateFacing` (round 78, all
+five) and `TextAnimateWindowStrings` (round 76, Italian, French, German,
+Spanish) omitted the US `forced_match` labels although their source still
+pins registers. The rows now carry them; the credited bytes do not change. The
+old proof files are left as written.
+`tests/test_regional_forced_labels.py` rejects the omission in future.
+
+**Overlays** (`regional/overlays/prove_banks.py`,
+`regional/overlays/banks/<version>/<BANK>.json`). The verified US overlay
+C is moved bank by bank. The load address is the PAL value that the credited
+MAIN loader code passes to `SysLoadOverlay`. Each routine is found by its US
+object masked at relocations. Its bindings are read back from the PAL
+bytes, and native and guest C must both compile to the PAL bytes. The
+regional report rebuilds every row. Credit covers overlay code only: no
+overlay data, whole bank or link credit.
+
+Totals, what is left and next steps: [PAL handoff](PAL_HANDOFF_2026-12-21.md).
+
 ## CI: regional jobs manual-only (2026-12-13)
 
 Regional jobs manual-only since 2026-12-13 by owner decision; re-enable by restoring the push trigger.

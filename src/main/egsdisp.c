@@ -1998,8 +1998,19 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
     extern void EGSDisplaySubdividePolys_(void) __asm__("EGSDisplaySubdividePolys");
     extern void AddPrim_(uint32_t *ot, void *p) __asm__("AddPrim");
     extern void StreamPacketFull_(void) __asm__("PlayerRollSndCASAnimCB");
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     extern void SfJpWaitFrame_800D7C48(uint8_t run);
+#endif
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_S)
+    extern uint8_t sfProtectTicks_ __asm__("SfByte_801165BB");
+    extern uint8_t sfProtectCount_ __asm__("D_801165BC");
+    extern char sfErrorText_[] __asm__("gErrorString");
+    extern char sfPacketFullText_[] __asm__("SfPacketFullText");
+    extern char sfFaceCacheFullText_[] __asm__("SfFaceCacheFullText");
+    extern char sfProtectFormat_[] __asm__("SfProtectFormat");
+    extern void *memcpy(void *, const void *, unsigned int);
+    extern int32_t gFaceCache_ __asm__("gFaceCache");
+    extern int sprintf(char *, const char *, ...);
 #endif
     static const SfGteVector upInit = {0, 0x1000, 0, 0};
     SfGteVector dir;
@@ -2039,7 +2050,7 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
         if (stream) {
             gPacketAreaSize_ -= 8188;
             sfPacketAreaEnd_ -= 8188;
-#if !defined(SF_VERSION_NTSC_J) /* Japan has no packet-area check here */
+#if !(defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)) /* Japan and PAL have no packet-area check here */
             if (sfPacketAreaEnd_ + gPacketAreaSize_ >= gOtbl_[7].tag) {
                 sf_ui_assert(1, 0, SfEgsdispSourceFile, 1378);
             }
@@ -2047,7 +2058,7 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
         } else {
             gPacketAreaSize_ += 8188;
             sfPacketAreaEnd_ += 8188;
-#if !defined(SF_VERSION_NTSC_J) /* Japan has no packet-area check here */
+#if !(defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)) /* Japan and PAL have no packet-area check here */
             if (sfPacketAreaEnd_ + gPacketAreaSize_ >= gOtbl_[5].tag) {
                 sf_ui_assert(1, 0, SfEgsdispSourceFile, 1384);
             }
@@ -2234,7 +2245,7 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
     } else {
         gLoadP_ = (GsOUT_PACKET_P_ - gOutPacket_[gCurrentDrawBuffer_]) / 40;
     }
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     t = gCurrentDrawBuffer_;
     gDisplayBuffer_ = t;
     gCurrentDrawBuffer_ = 1 - t;
@@ -2291,13 +2302,17 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
         return 1;
     }
     if (!gRunFlag_) {
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+        VSync(0);
+#else
         VSync(2);
-#if defined(SF_VERSION_NTSC_J)
+#endif
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
     } else if (gGameTick_ == 0x7FFFFFFF) {
         while (VSync(-1) < gLastVSync_ + (run ? gFrameRate_ : 2)) {
         }
     } else {
-        /* Japan paces running frames in a separate device routine. */
+        /* Japan and PAL pace running frames in a separate device routine. */
         SfJpWaitFrame_800D7C48(run);
 #else
     } else {
@@ -2312,7 +2327,24 @@ int32_t EGSDisplaySort(uint8_t run, int32_t tick)
         StreamPacketFull_();
         SfStreamFlags_ &= ~1;
         DrawSync(0);
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_S)
+        sfProtectTicks_ = 60;
+        sfProtectCount_ = 4;
+#endif
     }
+#if defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_S)
+    /* Italian, English and Spanish show the packet, face-cache and protection
+       counters in the error string. */
+    if (gPacketAreaFull_) {
+        memcpy(sfErrorText_, sfPacketFullText_, 8);
+    } else if (!gFaceCache_) {
+        memcpy(sfErrorText_, sfFaceCacheFullText_, 8);
+    }
+    if (sfProtectTicks_ != 0) {
+        sfProtectTicks_--;
+        sprintf(sfErrorText_, sfProtectFormat_, sfProtectCount_);
+    }
+#endif
     dTicks_++;
     return 0;
 }
