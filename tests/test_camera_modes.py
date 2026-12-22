@@ -41,8 +41,8 @@ def test_requested_modes_and_real_default_chains(request, sandbox, psx_globals, 
     symbols = {s['name']: s for s in MATCHING['global_symbols']}
     addresses = {n: int(s[symbol_key], 16) for n, s in symbols.items() if s.get(symbol_key) is not None}
     guest_addresses = {n: int(s['address'], 16) for n, s in symbols.items()}
-    externals = {f['name']: f for f in MATCHING['external_functions']}
-    apply_entry = int(externals['GameCameraApplyMode'][symbol_key], 16)
+    apply_fn = next(f for f in MATCHING['functions'] if f['name'] == 'GameCameraApplyMode')
+    apply_entry = int(apply_fn[symbol_key], 16)
     finish_entry = int(FUNCTIONS['GameCameraRequestJoystickMode'][key], 16)
     caller, entry = FUNCTIONS[name], int(FUNCTIONS[name][key], 16)
 
