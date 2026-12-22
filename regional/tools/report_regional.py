@@ -82,6 +82,10 @@ def summary(version, report, ledger):
     if sdk:
         # PsyQ library objects count in matched code and are also reported separately; never C.
         result.update(main_sdk_functions=len(sdk), main_sdk_bytes=sum(r['size'] for r in sdk))
+    only = [f for f in ledger['functions'] + sdk if f.get('regional_only')]
+    if only:
+        # Routines that the US executable does not have. Counted here and never in a US total.
+        result.update(main_regional_only_functions=len(only), main_regional_only_bytes=sum(f['size'] for f in only))
     asm = [f for f in ledger['functions'] if f.get('original_inline_asm')]
     if asm:
         result.update(main_original_inline_asm_functions=len(asm), main_original_inline_asm_bytes=sum(

@@ -277,7 +277,7 @@ def search(us, source, certified_rows, version, target, ledger, inventory, build
     anchors = {n: {k: f[k] for k in ('name', 'us_address', 'address', 'size', 'target_sha256')}
                for n, f in regional_rows.items() if n in certified_rows
                and int(f['us_address'], 16) == addr(certified_rows[n])}
-    existing = {int(f['us_address'], 16) for f in regional_rows.values()}
+    existing = {int(f['us_address'], 16) for f in regional_rows.values() if not f.get('regional_only')}
     missing = {n: f for n, f in certified_rows.items() if n not in regional_rows
                and addr(f) not in existing and n not in exclude}
     previous = {span(certified_rows[n])[1]: f for n, f in anchors.items()}

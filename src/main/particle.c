@@ -2905,6 +2905,13 @@ uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const in
 #endif
     extern int32_t gPlayerOffset;
 #define SF_HIT_PLAYER gPlayerOffset
+#if defined(SF_VERSION_PAL_G) /* German blood is green */
+#define SF_HIT_BLOOD 0x64C864
+#define SF_HIT_BLOOD_DARK 0x408040
+#else
+#define SF_HIT_BLOOD 200
+#define SF_HIT_BLOOD_DARK 128
+#endif
 #define SF_HIT_FRAME (**(uint8_t ***)gCamera)
     extern int32_t gParticleSmokeSize;
     extern int16_t SfParticleDefaultFloor;
@@ -2943,7 +2950,7 @@ uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const in
     at.z = pos[2] + (n.z >> 10);
     ParticleInitEmitterPoint((const SfOffset4 *)&at);
     ParticleInitAngle(1365, 0, 255);
-    ParticleInitLifeColorFade(15, 200);
+    ParticleInitLifeColorFade(15, SF_HIT_BLOOD);
     if (id == SF_HIT_PLAYER) {
         view.x = *(int16_t *)(SF_HIT_FRAME + 4);
         view.y = *(int16_t *)(SF_HIT_FRAME + 10);
@@ -2979,7 +2986,7 @@ uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const in
                 return group;
             }
             if (SfParticleDefaultFloor < at.y) {
-                ParticleInitLifeColor(12, 200);
+                ParticleInitLifeColor(12, SF_HIT_BLOOD);
                 gParticleSmokeSize = 0x10490;
                 ParticleInitDirection((const SfVector3 *)&n, 32767, 0);
                 dust = ParticlePoolAllocate(8, 0);
@@ -3001,7 +3008,7 @@ uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const in
             }
             ParticleInitEmitterPoint((const SfOffset4 *)&at);
             ParticleInitAngle(1365, 0, 255);
-            ParticleInitLifeColorFade(8, 128);
+            ParticleInitLifeColorFade(8, SF_HIT_BLOOD_DARK);
             gParticleSmokeSize = 0x20228;
             ParticleInitDirection((const SfVector3 *)&n, 511, 0);
             dust = ParticlePoolAllocate(6, 0);
@@ -3021,6 +3028,8 @@ uint8_t *ParticleHitGobj(int32_t chain, int32_t id, const int32_t *pos, const in
 #undef SF_HIT_OBJECTS
 #undef SF_HIT_SNIPER
 #undef SF_HIT_PLAYER
+#undef SF_HIT_BLOOD
+#undef SF_HIT_BLOOD_DARK
 #undef SF_HIT_FRAME
 }
 

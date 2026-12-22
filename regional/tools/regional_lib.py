@@ -120,6 +120,11 @@ def sdk_functions(version, ledger=None):
     manifest and its placement only; report_regional.py --generate links every row from
     the library objects against the regional image. Regional C and assembly keep their
     rows: an SDK row may not overlap one or reuse its name.
+
+    regional_only_functions lists library modules that this release links and the US
+    executable does not. They belong to this release's report alone: the US manifest may
+    not name the same module, routine or symbol. local_entries keeps the starts of the
+    library's own static routines inside a row, which the US row does not split either.
     """
     path = SDK / (version['version'] + '.json')
     if not path.is_file():
@@ -139,11 +144,15 @@ def sdk_functions(version, ledger=None):
         if symbol['name'] in data and int(symbol['address'], 16) != int(data[symbol['name']], 16):
             raise ValueError(version['version'] + ': SDK data binding differs from the regional ledger')
     rows, cursor = [], start
-    for row in manifest['functions']:
-        source = us.get(row['name'])
+    regional_only = regional_only_sdk(version, manifest, us)
+    entries = {int(e['address'], 16) for e in read_json(INVENTORY / (version['version'] + '.json'))['entries']}
+    for row in sorted(manifest['functions'] + regional_only, key=lambda r: int(r['address'], 16)):
+        source = row if row.get('regional_only') else us.get(row['name'])
         address, size = int(row['address'], 16), row['size']
         keys = ('library', 'module', 'symbol', 'size', 'section_offset')
-        if (source is None or row['us_address'] != source['address']
+        if (source is None or (source is not row and row['us_address'] != source['address'])
+                or any(not address < int(a, 16) < address + size or int(a, 16) in entries
+                       for a in row.get('local_entries', []))
                 or any(row.get(k) != source.get(k) for k in keys) or row['name'] in names
                 or address < cursor or address + size > end or address % 4
                 or any(a < address + size and address < b for a, b in taken)
@@ -161,8 +170,23 @@ def sdk_functions(version, ledger=None):
     from sdk_functions import section_groups, validate_sections
     validate_sections(rows)
     for key, group in section_groups(rows).items():
-        if len(group) != sum((r['library'], r['module']) == key for r in us.values()):
+        if len(group) != sum((r['library'], r['module']) == key for r in [*us.values(), *regional_only]):
             raise ValueError(version['version'] + ': partitioned SDK section is incomplete')
+    return rows
+
+
+def regional_only_sdk(version, manifest, us):
+    """Library rows of modules that only this release links. None may appear in the US build."""
+    rows = manifest.get('regional_only_functions', [])
+    if rows and version.get('preprocessor_define') not in REGION_DEFINES:
+        raise ValueError(version['version'] + ': regional-only rows need a named regional release')
+    modules = {(r['library'], r['module']) for r in us.values()}
+    names = {n for r in us.values() for n in (r['name'], r['symbol'])}
+    names |= {f['name'] for f in read_json(ROOT / 'config/ps1_matching.json')['functions']}
+    for row in rows:
+        if (row.get('regional_only') is not True or 'us_address' in row or not row.get('release')
+                or (row['library'], row['module']) in modules or {row['name'], row['symbol']} & names):
+            raise ValueError(f"{version['version']}: invalid regional-only SDK row {row['name']}")
     return rows
 
 

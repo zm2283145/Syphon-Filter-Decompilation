@@ -18,6 +18,25 @@ void *FindFreeCallback(void)
 }
 
 
+/* SF1 unit: regional frame wait */
+/* Japan 0x800D7C48, Italian 0x800D7DC0; the US executable has no such routine.
+ * Waits until 250 root-counter ticks per frame of the frame interval have
+ * passed since the last call. GsSwapDispBuff callers pass a flag that this
+ * routine does not read. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_I) || defined(SF_VERSION_PAL_E) || defined(SF_VERSION_PAL_F) || defined(SF_VERSION_PAL_G) || defined(SF_VERSION_PAL_S)
+void SfJpWaitFrame_800D7C48(uint8_t run)
+{
+    extern int32_t GetRCnt(uint32_t counter);
+    extern int16_t SfHalf_80116484[];
+    extern uint32_t SfJpLastWaitCount;
+
+    while ((GetRCnt(0xF2000001) & 0xFFFF) - SfJpLastWaitCount <= (uint32_t)(SfHalf_80116484[0] * 250)) {
+    }
+    SfJpLastWaitCount = GetRCnt(0xF2000001);
+}
+#endif
+
+
 /* SF1 unit: egs_device_b part 1 of 3 */
 #include "sf/recovered.h"
 

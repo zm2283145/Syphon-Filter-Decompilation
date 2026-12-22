@@ -2096,8 +2096,8 @@ uint32_t TextAnimateWindowStrings(void *window)
                 dt = gSystemTick - s->endTick;
                 scale = 8;
                 /* Italian, French, German and Spanish: every string uses 8-pixel lines. */
-#if defined(SF_VERSION_NTSC_J)
-                /* Japan: 6-pixel lines when the window's first word has bit 4 set. */
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_E)
+                /* Japan and English: 6-pixel lines when the window's first word has bit 4 set. */
                 if (w != NULL && (*(uint32_t *)w & 0x10)) {
                     scale = 6;
                 }
@@ -2578,10 +2578,10 @@ uint8_t TextGetGlyphIndex(uint8_t c, uint8_t *chPtr, uint8_t mini)
     uint8_t w;
     int32_t r;
 
-    /* The mini-font punctuation follows the large-font entries; Japan's
-     * table has two more large-font entries (';' and the degree sign), so
+    /* The mini-font punctuation follows the large-font entries; the
+     * Japanese and English table has two more large-font entries (';' and the degree sign), so
      * the mini entries start 8 bytes later. */
-#if defined(SF_VERSION_NTSC_J)
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_E)
 #define SF_TEXT_MINI_PUNCT 52
 #else
 #define SF_TEXT_MINI_PUNCT 44
@@ -2751,8 +2751,8 @@ uint8_t TextGetGlyphIndex(uint8_t c, uint8_t *chPtr, uint8_t mini)
         case ')':
             glyph = SfTextPunctGlyphs + 40;
             break;
-#if defined(SF_VERSION_NTSC_J)
-        /* Japan's large font also maps ';' and the degree sign, as the
+#if defined(SF_VERSION_NTSC_J) || defined(SF_VERSION_PAL_E)
+        /* This large font also maps ';' and the degree sign, as the
          * Latin-1 PAL table does. */
         case ';':
             glyph = SfTextPunctGlyphs + 44;
