@@ -69,7 +69,7 @@ the same instructions; only the addressing mode of one global is left to the
 row's assembler flags. Proposed ledger row, not implemented:
 
 * `us_address` is null and `us_absent` holds the evidence: the direct call from
-  an exact ledger row (`EGSDisplayDraw`), the credited neighbours whose gap it
+  an exact ledger row (`EGSDisplaySort`), the credited neighbours whose gap it
   fills, and a check that its masked body has no window in the US text.
 * Compiler and assembler settings are written in the row, since there is no US
   row to inherit from. The source stays behind the regional switch, and the
